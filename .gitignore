@@ -1,0 +1,39 @@
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Model and local datasets (document how to obtain separately)
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+wiki.train.tokens
+wiki.valid.tokens
+wiki.test.tokens
+
+# HPC and large temporary outputs
+*.nsys-rep
+*.qdrep
+*.ncu-rep
+*.core
+core.*
+slurm-*.out
+slurm-*.err
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
