@@ -1,0 +1,9 @@
+split,block,kind,value,batch,policy,fp32_finite,amp_finite,policy_finite,nonfinite_logits,rescued,introduced,logit_rmse_vs_fp32
+evaluation,2,offset,60.0,0,FP32,1,0,1,0,1,0,0.0
+evaluation,2,offset,60.0,0,AMP,1,0,0,12865792,0,0,nan
+evaluation,2,offset,60.0,0,REPLAY_AMP,1,0,0,12865792,0,0,nan
+evaluation,2,offset,60.0,0,SOFTMAX_FP32_ONLY,1,0,0,12865792,0,0,nan
+evaluation,2,offset,60.0,0,SCORES_FP32_CASTBACK,1,0,0,12865792,0,0,nan
+evaluation,2,offset,60.0,0,SCORES_SOFTMAX_FP32,1,0,1,0,1,0,0.014351180754601955
+evaluation,2,offset,60.0,0,ATT_FULL_FP32,1,0,1,0,1,0,0.0036759288050234318
+evaluation,2,offset,60.0,0,TOP4,1,0,0,12865792,0,0,nan
