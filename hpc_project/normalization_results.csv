@@ -1,0 +1,22 @@
+operation,test,method,all_finite,max_absolute_error
+LayerNorm,Normal,FP32 reference,True,0.0
+LayerNorm,Normal,Naive FP16,True,0.0001615285873413086
+LayerNorm,Normal,PyTorch FP16,True,0.0001615285873413086
+LayerNorm,Normal,Promoted FP32,True,0.0
+LayerNorm,Nearly equal,FP32 reference,True,0.0
+LayerNorm,Nearly equal,Naive FP16,True,0.21032139658927917
+LayerNorm,Nearly equal,PyTorch FP16,True,0.13500401377677917
+LayerNorm,Nearly equal,Promoted FP32,True,0.13495847582817078
+LayerNorm,Large magnitude,FP32 reference,True,0.0
+LayerNorm,Large magnitude,Naive FP16,True,1.0
+LayerNorm,Large magnitude,PyTorch FP16,True,0.0
+LayerNorm,Large magnitude,Promoted FP32,True,0.0
+Residual,Small values,FP32 reference,True,0.0
+Residual,Small values,FP16,True,0.00039064884185791016
+Residual,Small values,Promoted FP32,True,2.4437904357910156e-05
+Residual,Different magnitudes,FP32 reference,True,0.0
+Residual,Different magnitudes,FP16,True,0.0999755859375
+Residual,Different magnitudes,Promoted FP32,True,0.0
+Residual,Large values,FP32 reference,True,0.0
+Residual,Large values,FP16,True,4.0
+Residual,Large values,Promoted FP32,True,0.0
