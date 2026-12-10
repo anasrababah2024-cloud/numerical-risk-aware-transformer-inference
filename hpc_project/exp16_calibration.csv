@@ -1,0 +1,13 @@
+offset,batch,FP32_finite,AMP_finite,Top2_finite,Top3_FC_finite,Top3_PROJ_finite
+115.0,0,True,True,True,True,True
+115.0,1,True,True,True,True,True
+115.0,2,True,True,True,True,True
+115.0,3,True,True,True,True,True
+120.0,0,True,False,False,False,True
+120.0,1,True,False,False,False,True
+120.0,2,True,False,False,False,True
+120.0,3,True,False,False,False,True
+125.0,0,True,False,False,False,True
+125.0,1,True,False,False,False,True
+125.0,2,True,False,False,False,True
+125.0,3,True,False,False,False,True

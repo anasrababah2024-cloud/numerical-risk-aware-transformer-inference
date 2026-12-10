@@ -1,0 +1,17 @@
+batch,stage,fp32_dtype,amp_dtype,fp32_max_abs,fp32_above_65504,amp_nonfinite,amp_nan,amp_posinf,amp_neginf
+0,input,torch.float32,torch.float32,122.2508316040039,0,0,0,0,0
+0,c_fc,torch.float32,torch.float16,5325.77734375,0,0,0,0,0
+0,gelu,torch.float32,torch.float32,4195.8896484375,0,0,0,0,0
+0,c_proj,torch.float32,torch.float16,65561.453125,4,3,0,3,0
+1,input,torch.float32,torch.float32,122.2717514038086,0,0,0,0,0
+1,c_fc,torch.float32,torch.float16,5325.6220703125,0,0,0,0,0
+1,gelu,torch.float32,torch.float32,4195.99853515625,0,0,0,0,0
+1,c_proj,torch.float32,torch.float16,65557.6796875,4,2,0,2,0
+2,input,torch.float32,torch.float32,122.42523193359375,0,0,0,0,0
+2,c_fc,torch.float32,torch.float16,5325.66552734375,0,0,0,0,0
+2,gelu,torch.float32,torch.float32,4195.9013671875,0,0,0,0,0
+2,c_proj,torch.float32,torch.float16,65557.96875,12,4,0,4,0
+3,input,torch.float32,torch.float32,122.33457946777344,0,0,0,0,0
+3,c_fc,torch.float32,torch.float16,5325.83740234375,0,0,0,0,0
+3,gelu,torch.float32,torch.float32,4195.72119140625,0,0,0,0,0
+3,c_proj,torch.float32,torch.float16,65566.4375,4,2,0,2,0
