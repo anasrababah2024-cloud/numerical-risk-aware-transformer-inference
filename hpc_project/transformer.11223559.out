@@ -1,0 +1,23 @@
+=== PROJECT 14: REAL TRANSFORMER ===
+GPU: Tesla V100-PCIE-32GB
+
+Loading DistilGPT-2...
+Model loaded successfully!
+
+Loading WikiText dataset...
+Token sequences: torch.Size([32, 128])
+
+=================================
+Testing mode: FP32
+Perplexity: 87.5916
+Elapsed time (s): 0.1512
+Peak GPU memory (MiB): 518.76
+
+=================================
+Testing mode: FP16_AMP
+Perplexity: 87.6057
+Elapsed time (s): 0.1068
+Peak GPU memory (MiB): 524.23
+
+TRANSFORMER BASELINE COMPLETED
+Results saved to transformer_baseline.csv

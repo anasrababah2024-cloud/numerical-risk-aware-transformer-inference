@@ -1,0 +1,90 @@
+=== EXPERIMENT 9: RISK VALIDATION ===
+GPU: Tesla V100-PCIE-32GB
+Calibration: (32, 128)
+Evaluation: (64, 128)
+
+Processing: calibration
+Batch 0 completed
+Batch 1 completed
+Batch 2 completed
+Batch 3 completed
+Batch 4 completed
+Batch 5 completed
+Batch 6 completed
+Batch 7 completed
+Batch 8 completed
+Batch 9 completed
+Batch 10 completed
+Batch 11 completed
+Batch 12 completed
+Batch 13 completed
+Batch 14 completed
+Batch 15 completed
+
+Processing: evaluation
+Batch 0 completed
+Batch 1 completed
+Batch 2 completed
+Batch 3 completed
+Batch 4 completed
+Batch 5 completed
+Batch 6 completed
+Batch 7 completed
+Batch 8 completed
+Batch 9 completed
+Batch 10 completed
+Batch 11 completed
+Batch 12 completed
+Batch 13 completed
+Batch 14 completed
+Batch 15 completed
+Batch 16 completed
+Batch 17 completed
+Batch 18 completed
+Batch 19 completed
+Batch 20 completed
+Batch 21 completed
+Batch 22 completed
+Batch 23 completed
+Batch 24 completed
+Batch 25 completed
+Batch 26 completed
+Batch 27 completed
+Batch 28 completed
+Batch 29 completed
+Batch 30 completed
+Batch 31 completed
+
+==================================
+BLOCK 1
+quant_risk | Calibration RMSE rho: 0.10882352941176471 | Evaluation RMSE rho: -0.06414956011730205 | Evaluation NLL rho: -0.11473607038123167
+magnitude_risk | Calibration RMSE rho: 0.29139080736410383 | Evaluation RMSE rho: 0.06654445574691112 | Evaluation NLL rho: -0.042896426018669984
+spread_ratio | Calibration RMSE rho: 0.21764705882352942 | Evaluation RMSE rho: -0.05571847507331378 | Evaluation NLL rho: 0.16055718475073313
+
+Selected indicator: magnitude_risk
+Calibration threshold: 1.542904465168249e-05
+High-risk test batches: 21
+Low-risk test batches: 11
+High-risk mean RMSE gain: 0.0024126357443275907
+Low-risk mean RMSE gain: 0.0024602076208049602
+High-risk mean NLL gain: 0.0004590579441615513
+Low-risk mean NLL gain: 0.0003108111294833097
+
+==================================
+BLOCK 2
+quant_risk | Calibration RMSE rho: -0.19705882352941176 | Evaluation RMSE rho: -0.17998533724340177 | Evaluation NLL rho: 0.24926686217008798
+magnitude_risk | Calibration RMSE rho: -0.29411764705882354 | Evaluation RMSE rho: 0.37609970674486803 | Evaluation NLL rho: 0.041788856304985335
+spread_ratio | Calibration RMSE rho: -0.17058823529411765 | Evaluation RMSE rho: 0.3218475073313783 | Evaluation NLL rho: 0.04105571847507331
+
+Selected indicator: spread_ratio
+Calibration threshold: 16.85052490234375
+High-risk test batches: 23
+Low-risk test batches: 9
+High-risk mean RMSE gain: 0.0016434345718311226
+Low-risk mean RMSE gain: -0.00023572043412261538
+High-risk mean NLL gain: -5.141548488451087e-06
+Low-risk mean NLL gain: 2.1987491183810765e-05
+
+EXPERIMENT 9 COMPLETED
+Saved risk_batch_results.csv
+Saved risk_validation_summary.csv

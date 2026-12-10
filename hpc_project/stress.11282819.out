@@ -1,0 +1,28 @@
+=== EXPERIMENT 10: NUMERICAL STRESS ===
+GPU: Tesla V100-PCIE-32GB
+Input shape: (12, 128)
+Block 1 | Stress: normal | Batches: 6
+Block 1 | Stress: scale4 | Batches: 6
+Block 1 | Stress: scale16 | Batches: 6
+Block 1 | Stress: offset100 | Batches: 6
+Block 1 | Stress: near_constant | Batches: 6
+Block 2 | Stress: normal | Batches: 6
+Block 2 | Stress: scale4 | Batches: 6
+Block 2 | Stress: scale16 | Batches: 6
+Block 2 | Stress: offset100 | Batches: 6
+Block 2 | Stress: near_constant | Batches: 6
+
+=== SUMMARY ===
+Block: 1 | Stress: normal | Finite: 6 | RMSE gain: 0.001851 | NLL gain: 0.000438
+Block: 1 | Stress: scale4 | Finite: 6 | RMSE gain: 0.009625 | NLL gain: 0.000313
+Block: 1 | Stress: scale16 | Finite: 6 | RMSE gain: 0.001533 | NLL gain: -3.6e-05
+Block: 1 | Stress: offset100 | Finite: 6 | RMSE gain: 0.001557 | NLL gain: 5.2e-05
+Block: 1 | Stress: near_constant | Finite: 6 | RMSE gain: 0.003977 | NLL gain: 0.000291
+Block: 2 | Stress: normal | Finite: 6 | RMSE gain: 0.000298 | NLL gain: 0.000224
+Block: 2 | Stress: scale4 | Finite: 6 | RMSE gain: 0.001795 | NLL gain: -0.000187
+Block: 2 | Stress: scale16 | Finite: 6 | RMSE gain: 0.003049 | NLL gain: -5.9e-05
+Block: 2 | Stress: offset100 | Numerical failure: inspect CSV
+Block: 2 | Stress: near_constant | Finite: 6 | RMSE gain: -9e-05 | NLL gain: -2.5e-05
+
+EXPERIMENT 10 COMPLETED
+Results saved to stress_results.csv
