@@ -1,6 +1,0 @@
-Traceback (most recent call last):
-  File "/home/kunet.ae/100069421/research/project14/exp22_unseen_validation.py", line 26, in <module>
-    from exp21_check import Bench, good, bad, rms
-  File "/home/kunet.ae/100069421/research/project14/exp21_check.py", line 16, in <module>
-    from exp21_check import Bench, good, bad, rms
-ImportError: cannot import name 'Bench' from partially initialized module 'exp21_check' (most likely due to a circular import) (/home/kunet.ae/100069421/research/project14/exp21_check.py)

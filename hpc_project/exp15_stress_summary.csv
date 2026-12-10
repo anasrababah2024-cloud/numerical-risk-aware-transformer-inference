@@ -1,6 +1,0 @@
-policy,total_cases,fp32_finite_cases,amp_failed_cases,policy_failed_cases,rescued_cases,introduced_failures
-FP32,192,192,28,0,28,0
-AMP,192,192,28,28,0,0
-KnownB2,192,192,28,20,8,0
-KnownB3,192,192,28,12,16,0
-Top2,192,192,28,4,24,0

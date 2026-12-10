@@ -1,9 +1,0 @@
-split,policy,eligible_cases,amp_failures,policy_failures,rescued,introduced,mean_finite_rmse,rmse_count
-evaluation,FP32,1,1,0,1,0,0.0,1
-evaluation,AMP,1,1,1,0,0,nan,0
-evaluation,REPLAY_AMP,1,1,1,0,0,nan,0
-evaluation,SOFTMAX_FP32_ONLY,1,1,1,0,0,nan,0
-evaluation,SCORES_FP32_CASTBACK,1,1,1,0,0,nan,0
-evaluation,SCORES_SOFTMAX_FP32,1,1,0,1,0,0.014351180754601955,1
-evaluation,ATT_FULL_FP32,1,1,0,1,0,0.0036759288050234318,1
-evaluation,TOP4,1,1,1,0,0,nan,0

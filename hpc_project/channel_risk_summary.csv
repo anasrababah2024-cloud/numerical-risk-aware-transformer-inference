@@ -1,7 +1,0 @@
-split,method,TP,FP,TN,FN,sensitivity,specificity,promotion_rate,remaining_nonfinite
-calibration,global,6,12,12,0,1.0,0.5,0.6,0
-calibration,channel,6,12,12,0,1.0,0.5,0.6,0
-calibration,token_channel,6,12,12,0,1.0,0.5,0.6,0
-evaluation,global,6,12,12,0,1.0,0.5,0.6,0
-evaluation,channel,6,12,12,0,1.0,0.5,0.6,0
-evaluation,token_channel,6,12,12,0,1.0,0.5,0.6,0

@@ -1,7 +1,0 @@
-policy,eligible_cases,amp_failures,policy_failures,rescued,introduced,failure_rate
-FP32,288,90,0,90,0,0.0
-AMP,288,90,90,0,0,0.3125
-Top2,288,90,24,66,0,0.08333333333333333
-Top3_FC,288,90,24,66,0,0.08333333333333333
-Top3_PROJ,288,90,6,84,0,0.020833333333333332
-SelectedTop3,288,90,6,84,0,0.020833333333333332
