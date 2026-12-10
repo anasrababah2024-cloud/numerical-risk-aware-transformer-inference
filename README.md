@@ -4,7 +4,7 @@
 
 Research code and supporting results for the manuscript *Numerical-Risk-Aware Mixed-Precision Transformer Inference: Offline Calibration and Operation-Aware Protection*.
 
-> **Repository status:** Initial documentation is available. The original tested experiment scripts, SLURM jobs, and CSV outputs are being inventoried before upload. The contents are **not yet an end-to-end reproducibility release**.
+> **Repository status:** The historical KU HPC source archive is now available in [`hpc_project/`](hpc_project/). It contains 25 Python scripts, 29 SLURM scripts, 68 CSV results, and 70 output/error logs, along with supporting text and profiler artifacts. **Source transfer has been verified, but the experiments have not been rerun from this GitHub checkout.** The original model files and WikiText-2 token files are excluded from Git.
 
 ## Research question
 
@@ -41,19 +41,17 @@ The 432 cases represent **nine perturbations × two sublayer types × six blocks
 
 ## Repository guide
 
-- [Experiment index](docs/experiment_index.md): scientific stages and the source/result files to add.
+- [Original HPC archive](hpc_project/): original scripts, SLURM files, CSV outputs, and job logs with their source filenames preserved.
+- [Experiment index](docs/experiment_index.md): scientific stages and paper/result crosswalk.
 - [Reproduction guide](docs/reproduction_guide.md): KU HPC workflow and validation requirements.
 - [Environment](docs/environment.md): recorded software and GPU environment.
 - [Limitations and provenance](docs/known_limitations.md): methodological boundaries, original-code preservation, and data integrity.
-- `experiments/`: original tested Python implementations, grouped by scientific question.
-- `slurm/`: associated HPC submissions.
-- `results/`: machine-readable output tables and diagnostics.
-- `figures/`: plotting scripts and generated figures.
+- `experiments/`, `slurm/`, `results/`, `figures/`: organizational staging folders; the currently uploaded historical materials are kept together under `hpc_project/` to avoid breaking relative paths.
 - `paper/`: manuscript and supplementary material when added.
 
 ## Reproducibility status
 
-This repository is being populated from the original KU HPC project. Before labeling any stage reproducible, we will match the source script and SLURM configuration to its successful job log and output CSV, preserve original filenames, and document any superseded revisions.
+The original HPC project copy has been transferred. The final pipeline uses `hpc_project/exp21_check.py` and `hpc_project/exp22_unseen_validation.py` alongside results in `hpc_project/exp21_results/` and `hpc_project/exp22_results/`. The Experiment 21 source calls itself a **restored source**, so exact execution-equivalence to the historical job has not yet been established. To claim full reproducibility, run the archived scripts on the documented V100 environment and match their CSV outcomes to the paper. Some stored SLURM scripts retain the original KU account and environment configuration; adapt only as needed for your authorized cluster account.
 
 ## Sharing
 
