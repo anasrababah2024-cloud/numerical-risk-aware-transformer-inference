@@ -1,0 +1,16 @@
+=== PROJECT 14: GPU TEST ===
+Python: 3.10.5
+PyTorch: 2.14.1+cu126
+PyTorch CUDA build: 12.6
+GPU: Tesla V100-PCIE-32GB
+GPU capability: (7, 0)
+Matrix A: torch.Size([1000, 1000])
+Matrix B: torch.Size([1000, 1000])
+Result shape: torch.Size([1000, 1000])
+Average execution time (ms): 0.2113
+GPU MATRIX MULTIPLICATION SUCCESSFUL
+Collecting data...
+Generating '/tmp/slurm-100069421@kunet.ae-11211933/nsys-report-f77d.qdstrm'
+[1/1] [0%                          ] profile_11211933.nsys-rep[1/1] [0%                          ] profile_11211933.nsys-rep[1/1] [8%                          ] profile_11211933.nsys-rep[1/1] [=========43%                ] profile_11211933.nsys-rep[1/1] [===========53%              ] profile_11211933.nsys-rep[1/1] [==============63%           ] profile_11211933.nsys-rep[1/1] [==============64%           ] profile_11211933.nsys-rep[1/1] [===============65%          ] profile_11211933.nsys-rep[1/1] [===============66%          ] profile_11211933.nsys-rep[1/1] [===============67%          ] profile_11211933.nsys-rep[1/1] [================68%         ] profile_11211933.nsys-rep[1/1] [================69%         ] profile_11211933.nsys-rep[1/1] [================71%         ] profile_11211933.nsys-rep[1/1] [=================72%        ] profile_11211933.nsys-rep[1/1] [=================73%        ] profile_11211933.nsys-rep[1/1] [=================74%        ] profile_11211933.nsys-rep[1/1] [==================75%       ] profile_11211933.nsys-rep[1/1] [==================76%       ] profile_11211933.nsys-rep[1/1] [===================80%      ] profile_11211933.nsys-rep[1/1] [====================84%     ] profile_11211933.nsys-rep[1/1] [====================85%     ] profile_11211933.nsys-rep[1/1] [=====================86%    ] profile_11211933.nsys-rep[1/1] [========================97% ] profile_11211933.nsys-rep[1/1] [========================100%] profile_11211933.nsys-rep[1/1] [========================100%] profile_11211933.nsys-rep[1/1] [========================100%] profile_11211933.nsys-rep
+Generated:
+    /home/kunet.ae/100069421/research/project14/profile_11211933.nsys-rep

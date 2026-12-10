@@ -1,0 +1,141 @@
+=== EXPERIMENT 14: OFFLINE SENSITIVITY-GUIDED PRECISION ===
+GPU: Tesla V100-PCIE-32GB
+Calibration: (32, 128) 16 batches
+Evaluation: (64, 128) 32 batches
+
+=== NORMAL-DATA CALIBRATION ===
+Calibration batch 1 / 16
+Calibration batch 2 / 16
+Calibration batch 3 / 16
+Calibration batch 4 / 16
+Calibration batch 5 / 16
+Calibration batch 6 / 16
+Calibration batch 7 / 16
+Calibration batch 8 / 16
+Calibration batch 9 / 16
+Calibration batch 10 / 16
+Calibration batch 11 / 16
+Calibration batch 12 / 16
+Calibration batch 13 / 16
+Calibration batch 14 / 16
+Calibration batch 15 / 16
+Calibration batch 16 / 16
+
+=== STRESS RESCUE CALIBRATION ===
+Stressed block: 1 | AMP failures: 0 / 2
+Stressed block: 2 | AMP failures: 2 / 2
+Stressed block: 3 | AMP failures: 2 / 2
+Stressed block: 4 | AMP failures: 0 / 2
+Stressed block: 5 | AMP failures: 0 / 2
+Stressed block: 6 | AMP failures: 0 / 2
+
+=== OFFLINE PROJECTION RANKING ===
+1 B3.c_proj | Rescues: 2 | MSE gain: 4.13e-06 | NLL gain: -4.238e-05
+2 B2.c_proj | Rescues: 2 | MSE gain: -7.46e-06 | NLL gain: 0.00030884
+3 B1.c_proj | Rescues: 0 | MSE gain: 1.331e-05 | NLL gain: -6.121e-05
+4 B6.c_proj | Rescues: 0 | MSE gain: 8.73e-06 | NLL gain: -6.887e-05
+5 B6.c_fc | Rescues: 0 | MSE gain: 7.84e-06 | NLL gain: -2e-06
+6 B5.c_proj | Rescues: 0 | MSE gain: 6.77e-06 | NLL gain: 3.767e-05
+7 B1.c_fc | Rescues: 0 | MSE gain: 4.34e-06 | NLL gain: -0.00017107
+8 B4.c_fc | Rescues: 0 | MSE gain: 3.31e-06 | NLL gain: -0.00021219
+9 B4.c_proj | Rescues: 0 | MSE gain: 1.21e-06 | NLL gain: -1.749e-05
+10 B2.c_fc | Rescues: 0 | MSE gain: -2.25e-06 | NLL gain: -0.00030598
+11 B5.c_fc | Rescues: 0 | MSE gain: -2.8e-06 | NLL gain: -7.731e-05
+12 B3.c_fc | Rescues: 0 | MSE gain: -3.12e-06 | NLL gain: -3.713e-05
+
+=== PRECISION POLICIES ===
+FP32 : All FP32
+AMP : AMP only
+KnownB2 : B2.c_proj
+First2 : B1.c_fc, B1.c_proj
+Top1 : B3.c_proj
+Top2 : B3.c_proj, B2.c_proj
+Top4 : B3.c_proj, B2.c_proj, B1.c_proj, B6.c_proj
+Top6 : B3.c_proj, B2.c_proj, B1.c_proj, B6.c_proj, B6.c_fc, B5.c_proj
+
+=== NORMAL-TEXT EVALUATION ===
+Evaluation batch 1 / 32
+Evaluation batch 2 / 32
+Evaluation batch 3 / 32
+Evaluation batch 4 / 32
+Evaluation batch 5 / 32
+Evaluation batch 6 / 32
+Evaluation batch 7 / 32
+Evaluation batch 8 / 32
+Evaluation batch 9 / 32
+Evaluation batch 10 / 32
+Evaluation batch 11 / 32
+Evaluation batch 12 / 32
+Evaluation batch 13 / 32
+Evaluation batch 14 / 32
+Evaluation batch 15 / 32
+Evaluation batch 16 / 32
+Evaluation batch 17 / 32
+Evaluation batch 18 / 32
+Evaluation batch 19 / 32
+Evaluation batch 20 / 32
+Evaluation batch 21 / 32
+Evaluation batch 22 / 32
+Evaluation batch 23 / 32
+Evaluation batch 24 / 32
+Evaluation batch 25 / 32
+Evaluation batch 26 / 32
+Evaluation batch 27 / 32
+Evaluation batch 28 / 32
+Evaluation batch 29 / 32
+Evaluation batch 30 / 32
+Evaluation batch 31 / 32
+Evaluation batch 32 / 32
+FP32 | PPL: 97.70189 | RMSE: 0.0 | Agreement: 1.0
+AMP | PPL: 97.70184 | RMSE: 0.02539 | Agreement: 0.988927
+KnownB2 | PPL: 97.70238 | RMSE: 0.025347 | Agreement: 0.989419
+First2 | PPL: 97.68682 | RMSE: 0.025218 | Agreement: 0.988804
+Top1 | PPL: 97.68398 | RMSE: 0.025427 | Agreement: 0.989911
+Top2 | PPL: 97.70889 | RMSE: 0.025096 | Agreement: 0.988804
+Top4 | PPL: 97.69879 | RMSE: 0.024674 | Agreement: 0.989296
+Top6 | PPL: 97.69914 | RMSE: 0.024185 | Agreement: 0.988804
+
+=== STRESS EVALUATION ===
+Offset: 95.0 | Stressed block: 1 completed
+Offset: 95.0 | Stressed block: 2 completed
+Offset: 95.0 | Stressed block: 3 completed
+Offset: 95.0 | Stressed block: 4 completed
+Offset: 95.0 | Stressed block: 5 completed
+Offset: 95.0 | Stressed block: 6 completed
+Offset: 100.0 | Stressed block: 1 completed
+Offset: 100.0 | Stressed block: 2 completed
+Offset: 100.0 | Stressed block: 3 completed
+Offset: 100.0 | Stressed block: 4 completed
+Offset: 100.0 | Stressed block: 5 completed
+Offset: 100.0 | Stressed block: 6 completed
+Offset: 110.0 | Stressed block: 1 completed
+Offset: 110.0 | Stressed block: 2 completed
+Offset: 110.0 | Stressed block: 3 completed
+Offset: 110.0 | Stressed block: 4 completed
+Offset: 110.0 | Stressed block: 5 completed
+Offset: 110.0 | Stressed block: 6 completed
+FP32 | Failing stress cases: 0 / 36
+AMP | Failing stress cases: 10 / 36
+KnownB2 | Failing stress cases: 6 / 36
+First2 | Failing stress cases: 10 / 36
+Top1 | Failing stress cases: 4 / 36
+Top2 | Failing stress cases: 0 / 36
+Top4 | Failing stress cases: 0 / 36
+Top6 | Failing stress cases: 0 / 36
+
+=== END-TO-END INFERENCE TIMING ===
+FP32 | Median: 5.3296 ms | Ratio vs AMP: 0.938
+AMP | Median: 5.6835 ms | Ratio vs AMP: 1.0
+KnownB2 | Median: 5.6944 ms | Ratio vs AMP: 1.002
+First2 | Median: 5.675 ms | Ratio vs AMP: 0.998
+Top1 | Median: 5.6972 ms | Ratio vs AMP: 1.002
+Top2 | Median: 5.6994 ms | Ratio vs AMP: 1.003
+Top4 | Median: 5.7039 ms | Ratio vs AMP: 1.004
+Top6 | Median: 5.6921 ms | Ratio vs AMP: 1.002
+
+EXPERIMENT 14 COMPLETED
+Saved exp14_ranking.csv
+Saved exp14_quality.csv
+Saved exp14_stress.csv
+Saved exp14_stress_summary.csv
+Saved exp14_timing.csv

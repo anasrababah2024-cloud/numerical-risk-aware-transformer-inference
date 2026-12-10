@@ -1,0 +1,14 @@
+=== PROJECT 14: GPU TEST ===
+Python: 3.10.5
+PyTorch: 2.14.1+cu126
+PyTorch CUDA build: 12.6
+==PROF== Connected to process 3481661 (/apps/ku/python/3.10.5/bin/python3.10)
+GPU: Tesla V100-PCIE-32GB
+GPU capability: (7, 0)
+Matrix A: torch.Size([1000, 1000])
+Matrix B: torch.Size([1000, 1000])
+==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM
+Result shape: torch.Size([1000, 1000])
+Average execution time (ms): 0.2541
+GPU MATRIX MULTIPLICATION SUCCESSFUL
+==PROF== Disconnected from process 3481661

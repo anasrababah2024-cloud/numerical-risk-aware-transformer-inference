@@ -1,0 +1,14 @@
+GPU: Tesla V100-PCIE-32GB
+
+Testing: torch.float32
+Median time (ms): 1.3008
+Mean absolute error: 0.0
+Input/output storage (MiB): 48.0
+
+Testing: torch.float16
+Median time (ms): 0.2329
+Mean absolute error: 0.012803
+Input/output storage (MiB): 24.0
+
+Experiment completed!
+Results saved to precision_results.csv
