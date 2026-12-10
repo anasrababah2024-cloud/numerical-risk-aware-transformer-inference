@@ -1,0 +1,94 @@
+=== EXPERIMENT 8: ADAPTIVE PRECISION ===
+GPU: Tesla V100-PCIE-32GB
+Validation shape: (32, 128)
+Test shape: (64, 128)
+
+Calibrating risk thresholds...
+Block 1 | Samples: 16 | Median: 0.00017354160081595182 | 75th percentile: 0.0001775318814907223 | Minimum: 0.00016729369235690683 | Maximum: 0.00018182226631324738
+Block 2 | Samples: 16 | Median: 0.00017651452799327672 | 75th percentile: 0.0001878318580565974 | Minimum: 0.00014314550207927823 | Maximum: 0.00020775478333234787
+
+Running FP32 reference...
+Reference perplexity: 98.73537444878727
+
+================================
+Testing: FP32
+Perplexity: 98.735374
+PPL minus FP32: 0.0
+Prediction agreement: 1.0
+Risk checks: 0
+FP32 promotions: 0
+Promotion rate: None
+Model latency (ms/batch): 4.9929
+
+================================
+Testing: AMP
+Perplexity: 98.770182
+PPL minus FP32: 0.034807
+Prediction agreement: 0.990527
+Risk checks: 0
+FP32 promotions: 0
+Promotion rate: None
+Model latency (ms/batch): 5.1827
+
+================================
+Testing: fixed1
+Perplexity: 98.729879
+PPL minus FP32: -0.005495
+Prediction agreement: 0.989788
+Risk checks: 0
+FP32 promotions: 32
+Promotion rate: None
+Model latency (ms/batch): 5.1704
+
+================================
+Testing: fixed2
+Perplexity: 98.76993
+PPL minus FP32: 0.034555
+Prediction agreement: 0.990527
+Risk checks: 0
+FP32 promotions: 32
+Promotion rate: None
+Model latency (ms/batch): 5.1841
+
+================================
+Testing: fixed_both
+Perplexity: 98.759112
+PPL minus FP32: 0.023737
+Prediction agreement: 0.990896
+Risk checks: 0
+FP32 promotions: 64
+Promotion rate: None
+Model latency (ms/batch): 5.1536
+
+================================
+Testing: shadow
+Perplexity: 98.770182
+PPL minus FP32: 0.034807
+Prediction agreement: 0.990527
+Risk checks: 64
+FP32 promotions: 0
+Promotion rate: 0.0
+Model latency (ms/batch): 5.5221
+
+================================
+Testing: adaptive50
+Perplexity: 98.753805
+PPL minus FP32: 0.018431
+Prediction agreement: 0.990157
+Risk checks: 64
+FP32 promotions: 34
+Promotion rate: 0.53125
+Model latency (ms/batch): 5.4994
+
+================================
+Testing: adaptive75
+Perplexity: 98.775707
+PPL minus FP32: 0.040333
+Prediction agreement: 0.991019
+Risk checks: 64
+FP32 promotions: 18
+Promotion rate: 0.28125
+Model latency (ms/batch): 5.5161
+
+EXPERIMENT 8 COMPLETED
+Results saved to adaptive_results.csv

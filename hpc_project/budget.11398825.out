@@ -1,0 +1,118 @@
+=== EXPERIMENT 16: PRECISION BUDGET ===
+GPU: Tesla V100-PCIE-32GB
+Calibration batches: 4
+Stress evaluation batches: 6
+Quality batches: 32
+
+=== STAGE A: BLOCK 6 DIAGNOSTICS ===
+Captured Block 6 inputs: 4
+Batch 0 | First failure: c_proj | FP32 c_proj maximum: 65561.45
+Batch 1 | First failure: c_proj | FP32 c_proj maximum: 65557.68
+Batch 2 | First failure: c_proj | FP32 c_proj maximum: 65557.97
+Batch 3 | First failure: c_proj | FP32 c_proj maximum: 65566.44
+Saved: exp16_stage_diagnostics.csv
+Most common first failure: c_proj
+
+=== STAGE B: CANDIDATE CALIBRATION ===
+Saved: exp16_calibration.csv
+Top3_FC {'rescues': 0, 'introduced': 0}
+Top3_PROJ {'rescues': 8, 'introduced': 0}
+
+SELECTED THIRD PROJECTION: Top3_PROJ
+Selected modules: ('B2.c_proj', 'B3.c_proj', 'B6.c_proj')
+
+=== STAGE C1: HELD-OUT STRESS TEST ===
+Block 1 | offset 95.0 completed
+Block 1 | offset 105.0 completed
+Block 1 | offset 115.0 completed
+Block 1 | offset 120.0 completed
+Block 1 | offset 130.0 completed
+Block 1 | offset 150.0 completed
+Block 1 | scale 16.0 completed
+Block 1 | near_constant 0.001 completed
+Block 2 | offset 95.0 completed
+Block 2 | offset 105.0 completed
+Block 2 | offset 115.0 completed
+Block 2 | offset 120.0 completed
+Block 2 | offset 130.0 completed
+Block 2 | offset 150.0 completed
+Block 2 | scale 16.0 completed
+Block 2 | near_constant 0.001 completed
+Block 3 | offset 95.0 completed
+Block 3 | offset 105.0 completed
+Block 3 | offset 115.0 completed
+Block 3 | offset 120.0 completed
+Block 3 | offset 130.0 completed
+Block 3 | offset 150.0 completed
+Block 3 | scale 16.0 completed
+Block 3 | near_constant 0.001 completed
+Block 4 | offset 95.0 completed
+Block 4 | offset 105.0 completed
+Block 4 | offset 115.0 completed
+Block 4 | offset 120.0 completed
+Block 4 | offset 130.0 completed
+Block 4 | offset 150.0 completed
+Block 4 | scale 16.0 completed
+Block 4 | near_constant 0.001 completed
+Block 5 | offset 95.0 completed
+Block 5 | offset 105.0 completed
+Block 5 | offset 115.0 completed
+Block 5 | offset 120.0 completed
+Block 5 | offset 130.0 completed
+Block 5 | offset 150.0 completed
+Block 5 | scale 16.0 completed
+Block 5 | near_constant 0.001 completed
+Block 6 | offset 95.0 completed
+Block 6 | offset 105.0 completed
+Block 6 | offset 115.0 completed
+Block 6 | offset 120.0 completed
+Block 6 | offset 130.0 completed
+Block 6 | offset 150.0 completed
+Block 6 | scale 16.0 completed
+Block 6 | near_constant 0.001 completed
+Saved: exp16_stress_cases.csv
+Stress summary: {'policy': 'FP32', 'eligible_cases': 288, 'amp_failures': 90, 'policy_failures': 0, 'rescued': 90, 'introduced': 0, 'failure_rate': 0.0}
+Stress summary: {'policy': 'AMP', 'eligible_cases': 288, 'amp_failures': 90, 'policy_failures': 90, 'rescued': 0, 'introduced': 0, 'failure_rate': 0.3125}
+Stress summary: {'policy': 'Top2', 'eligible_cases': 288, 'amp_failures': 90, 'policy_failures': 24, 'rescued': 66, 'introduced': 0, 'failure_rate': 0.08333333333333333}
+Stress summary: {'policy': 'Top3_FC', 'eligible_cases': 288, 'amp_failures': 90, 'policy_failures': 24, 'rescued': 66, 'introduced': 0, 'failure_rate': 0.08333333333333333}
+Stress summary: {'policy': 'Top3_PROJ', 'eligible_cases': 288, 'amp_failures': 90, 'policy_failures': 6, 'rescued': 84, 'introduced': 0, 'failure_rate': 0.020833333333333332}
+Stress summary: {'policy': 'SelectedTop3', 'eligible_cases': 288, 'amp_failures': 90, 'policy_failures': 6, 'rescued': 84, 'introduced': 0, 'failure_rate': 0.020833333333333332}
+Saved: exp16_stress_summary.csv
+
+=== STAGE C2: LANGUAGE-MODEL QUALITY ===
+Quality batches: 8 / 32
+Quality batches: 16 / 32
+Quality batches: 24 / 32
+Quality batches: 32 / 32
+Quality: {'policy': 'FP32', 'bad_batches': 0, 'ppl': 102.33037384332867, 'nll': 4.628206538403128, 'logit_rmse': 0.0, 'top1_agreement': 1.0}
+Quality: {'policy': 'AMP', 'bad_batches': 0, 'ppl': 102.34973304356306, 'nll': 4.628395703833873, 'logit_rmse': 0.025029510000915575, 'top1_agreement': 0.9886811023622047}
+Quality: {'policy': 'Top2', 'bad_batches': 0, 'ppl': 102.3556619595053, 'nll': 4.628453630162037, 'logit_rmse': 0.024732800518895863, 'top1_agreement': 0.9881889763779528}
+Quality: {'policy': 'Top3_FC', 'bad_batches': 0, 'ppl': 102.35197344783619, 'nll': 4.62841759328767, 'logit_rmse': 0.024528979436732688, 'top1_agreement': 0.9878813976377953}
+Quality: {'policy': 'Top3_PROJ', 'bad_batches': 0, 'ppl': 102.34335334795009, 'nll': 4.628333369577963, 'logit_rmse': 0.024601333410551342, 'top1_agreement': 0.9878813976377953}
+Quality: {'policy': 'SelectedTop3', 'bad_batches': 0, 'ppl': 102.34335334795009, 'nll': 4.628333369577963, 'logit_rmse': 0.024601333410551342, 'top1_agreement': 0.9878813976377953}
+Saved: exp16_quality.csv
+
+=== STAGE C3: GPU PERFORMANCE ===
+Shape: (2, 128) | FP32 | Median: 5.4147 ms | Memory: 510.84 MiB
+Shape: (2, 128) | AMP | Median: 5.6014 ms | Memory: 560.67 MiB
+Shape: (2, 128) | Top2 | Median: 5.6331 ms | Memory: 560.67 MiB
+Shape: (2, 128) | Top3_FC | Median: 5.6292 ms | Memory: 560.67 MiB
+Shape: (2, 128) | Top3_PROJ | Median: 5.6278 ms | Memory: 560.67 MiB
+Shape: (2, 128) | SelectedTop3 | Median: 5.6303 ms | Memory: 560.67 MiB
+Shape: (8, 256) | FP32 | Median: 31.405 ms | Memory: 1030.51 MiB
+Shape: (8, 256) | AMP | Median: 13.8251 ms | Memory: 911.19 MiB
+Shape: (8, 256) | Top2 | Median: 14.8286 ms | Memory: 911.19 MiB
+Shape: (8, 256) | Top3_FC | Median: 15.4086 ms | Memory: 911.19 MiB
+Shape: (8, 256) | Top3_PROJ | Median: 15.3175 ms | Memory: 911.19 MiB
+Shape: (8, 256) | SelectedTop3 | Median: 15.3212 ms | Memory: 911.19 MiB
+Shape: (16, 512) | FP32 | Median: 123.5413 ms | Memory: 2815.4 MiB
+Shape: (16, 512) | AMP | Median: 47.3174 ms | Memory: 2116.14 MiB
+Shape: (16, 512) | Top2 | Median: 52.0077 ms | Memory: 2116.14 MiB
+Shape: (16, 512) | Top3_FC | Median: 54.1689 ms | Memory: 2116.14 MiB
+Shape: (16, 512) | Top3_PROJ | Median: 54.0378 ms | Memory: 2116.14 MiB
+Shape: (16, 512) | SelectedTop3 | Median: 53.9815 ms | Memory: 2116.14 MiB
+Saved: exp16_timing.csv
+
+EXPERIMENT 16 COMPLETED
+Selected candidate: Top3_PROJ
+Selected projection set: ('B2.c_proj', 'B3.c_proj', 'B6.c_proj')

@@ -1,0 +1,56 @@
+GPU: Tesla V100-PCIE-32GB
+Torch: 2.14.1+cu126 Transformers: 5.20.2
+Replay passed: normal 0.0
+Replay passed: offset 60.0
+Processing: calibration block: 1
+Processing: calibration block: 2
+Processing: calibration block: 3
+Processing: calibration block: 4
+Processing: calibration block: 5
+Processing: calibration block: 6
+Saved exp19_results/exp19_cases.csv rows: 1008
+Saved exp19_results/exp19_stages.csv rows: 1512
+Processing: evaluation block: 1
+Processing: evaluation block: 2
+Processing: evaluation block: 3
+Processing: evaluation block: 4
+Processing: evaluation block: 5
+Processing: evaluation block: 6
+Saved exp19_results/exp19_cases.csv rows: 2352
+Saved exp19_results/exp19_stages.csv rows: 3528
+SUMMARY {'split': 'calibration', 'policy': 'FP32', 'eligible_cases': 126, 'amp_failures': 96, 'policy_failures': 0, 'rescued': 96, 'introduced': 0, 'mean_finite_rmse': 0.0, 'rmse_count': 126}
+SUMMARY {'split': 'calibration', 'policy': 'AMP', 'eligible_cases': 126, 'amp_failures': 96, 'policy_failures': 96, 'rescued': 0, 'introduced': 0, 'mean_finite_rmse': 0.1561584837734699, 'rmse_count': 30}
+SUMMARY {'split': 'calibration', 'policy': 'REPLAY_AMP', 'eligible_cases': 126, 'amp_failures': 96, 'policy_failures': 96, 'rescued': 0, 'introduced': 0, 'mean_finite_rmse': 0.1561584837734699, 'rmse_count': 30}
+SUMMARY {'split': 'calibration', 'policy': 'SOFTMAX_FP32_ONLY', 'eligible_cases': 126, 'amp_failures': 96, 'policy_failures': 96, 'rescued': 0, 'introduced': 0, 'mean_finite_rmse': 0.1561584837734699, 'rmse_count': 30}
+SUMMARY {'split': 'calibration', 'policy': 'SCORES_FP32_CASTBACK', 'eligible_cases': 126, 'amp_failures': 96, 'policy_failures': 96, 'rescued': 0, 'introduced': 0, 'mean_finite_rmse': 0.1563140683496992, 'rmse_count': 30}
+SUMMARY {'split': 'calibration', 'policy': 'SCORES_SOFTMAX_FP32', 'eligible_cases': 126, 'amp_failures': 96, 'policy_failures': 9, 'rescued': 87, 'introduced': 0, 'mean_finite_rmse': 0.07253153157086135, 'rmse_count': 117}
+SUMMARY {'split': 'calibration', 'policy': 'ATT_FULL_FP32', 'eligible_cases': 126, 'amp_failures': 96, 'policy_failures': 0, 'rescued': 96, 'introduced': 0, 'mean_finite_rmse': 0.05340395682668757, 'rmse_count': 126}
+SUMMARY {'split': 'calibration', 'policy': 'TOP4', 'eligible_cases': 126, 'amp_failures': 96, 'policy_failures': 96, 'rescued': 0, 'introduced': 0, 'mean_finite_rmse': 0.16503708151479562, 'rmse_count': 30}
+SUMMARY {'split': 'evaluation', 'policy': 'FP32', 'eligible_cases': 168, 'amp_failures': 128, 'policy_failures': 0, 'rescued': 128, 'introduced': 0, 'mean_finite_rmse': 0.0, 'rmse_count': 168}
+SUMMARY {'split': 'evaluation', 'policy': 'AMP', 'eligible_cases': 168, 'amp_failures': 128, 'policy_failures': 128, 'rescued': 0, 'introduced': 0, 'mean_finite_rmse': 0.09897494902834296, 'rmse_count': 40}
+SUMMARY {'split': 'evaluation', 'policy': 'REPLAY_AMP', 'eligible_cases': 168, 'amp_failures': 128, 'policy_failures': 128, 'rescued': 0, 'introduced': 0, 'mean_finite_rmse': 0.09897494902834296, 'rmse_count': 40}
+SUMMARY {'split': 'evaluation', 'policy': 'SOFTMAX_FP32_ONLY', 'eligible_cases': 168, 'amp_failures': 128, 'policy_failures': 128, 'rescued': 0, 'introduced': 0, 'mean_finite_rmse': 0.09897494902834296, 'rmse_count': 40}
+SUMMARY {'split': 'evaluation', 'policy': 'SCORES_FP32_CASTBACK', 'eligible_cases': 168, 'amp_failures': 128, 'policy_failures': 128, 'rescued': 0, 'introduced': 0, 'mean_finite_rmse': 0.09887404358014465, 'rmse_count': 40}
+SUMMARY {'split': 'evaluation', 'policy': 'SCORES_SOFTMAX_FP32', 'eligible_cases': 168, 'amp_failures': 128, 'policy_failures': 12, 'rescued': 116, 'introduced': 0, 'mean_finite_rmse': 0.057099733158396795, 'rmse_count': 156}
+SUMMARY {'split': 'evaluation', 'policy': 'ATT_FULL_FP32', 'eligible_cases': 168, 'amp_failures': 128, 'policy_failures': 0, 'rescued': 128, 'introduced': 0, 'mean_finite_rmse': 0.04307530477221701, 'rmse_count': 168}
+SUMMARY {'split': 'evaluation', 'policy': 'TOP4', 'eligible_cases': 168, 'amp_failures': 128, 'policy_failures': 128, 'rescued': 0, 'introduced': 0, 'mean_finite_rmse': 0.12227166537195444, 'rmse_count': 40}
+Saved exp19_results/exp19_summary.csv rows: 16
+TIMING {'workload': '2x128', 'policy': 'FP32', 'block_with_attention_protection': 2, 'median_ms': 6.6001880913972855, 'mean_ms': 6.604069223006566, 'peak_memory_mib': 372.111328125, 'finite_logits': 1, 'warmup': 5, 'repeats': 30}
+TIMING {'workload': '2x128', 'policy': 'AMP', 'block_with_attention_protection': 2, 'median_ms': 6.949145346879959, 'mean_ms': 6.954064965248108, 'peak_memory_mib': 421.02587890625, 'finite_logits': 1, 'warmup': 5, 'repeats': 30}
+TIMING {'workload': '2x128', 'policy': 'REPLAY_AMP', 'block_with_attention_protection': 2, 'median_ms': 6.946086883544922, 'mean_ms': 6.9585150728623075, 'peak_memory_mib': 421.02587890625, 'finite_logits': 1, 'warmup': 5, 'repeats': 30}
+TIMING {'workload': '2x128', 'policy': 'SOFTMAX_FP32_ONLY', 'block_with_attention_protection': 2, 'median_ms': 6.951835006475449, 'mean_ms': 6.952845056851705, 'peak_memory_mib': 421.02587890625, 'finite_logits': 1, 'warmup': 5, 'repeats': 30}
+TIMING {'workload': '2x128', 'policy': 'SCORES_FP32_CASTBACK', 'block_with_attention_protection': 2, 'median_ms': 7.002400234341621, 'mean_ms': 7.006171221534411, 'peak_memory_mib': 421.02587890625, 'finite_logits': 1, 'warmup': 5, 'repeats': 30}
+TIMING {'workload': '2x128', 'policy': 'SCORES_SOFTMAX_FP32', 'block_with_attention_protection': 2, 'median_ms': 7.01097771525383, 'mean_ms': 7.01140562693278, 'peak_memory_mib': 421.02587890625, 'finite_logits': 1, 'warmup': 5, 'repeats': 30}
+TIMING {'workload': '2x128', 'policy': 'ATT_FULL_FP32', 'block_with_attention_protection': 2, 'median_ms': 6.876235827803612, 'mean_ms': 6.875859946012497, 'peak_memory_mib': 421.02587890625, 'finite_logits': 1, 'warmup': 5, 'repeats': 30}
+TIMING {'workload': '2x128', 'policy': 'TOP4', 'block_with_attention_protection': 2, 'median_ms': 6.960276514291763, 'mean_ms': 6.9583021104335785, 'peak_memory_mib': 421.02587890625, 'finite_logits': 1, 'warmup': 5, 'repeats': 30}
+Saved exp19_results/exp19_timing.csv rows: 8
+TIMING {'workload': '16x512', 'policy': 'FP32', 'block_with_attention_protection': 2, 'median_ms': 140.10344818234444, 'mean_ms': 140.14214935402075, 'peak_memory_mib': 1915.953125, 'finite_logits': 1, 'warmup': 5, 'repeats': 30}
+TIMING {'workload': '16x512', 'policy': 'AMP', 'block_with_attention_protection': 2, 'median_ms': 59.995757415890694, 'mean_ms': 60.00821329653263, 'peak_memory_mib': 1216.6875, 'finite_logits': 1, 'warmup': 5, 'repeats': 30}
+TIMING {'workload': '16x512', 'policy': 'REPLAY_AMP', 'block_with_attention_protection': 2, 'median_ms': 60.02835929393768, 'mean_ms': 60.03069418172041, 'peak_memory_mib': 1216.6875, 'finite_logits': 1, 'warmup': 5, 'repeats': 30}
+TIMING {'workload': '16x512', 'policy': 'SOFTMAX_FP32_ONLY', 'block_with_attention_protection': 2, 'median_ms': 60.01172587275505, 'mean_ms': 60.01168439785639, 'peak_memory_mib': 1216.6875, 'finite_logits': 1, 'warmup': 5, 'repeats': 30}
+TIMING {'workload': '16x512', 'policy': 'SCORES_FP32_CASTBACK', 'block_with_attention_protection': 2, 'median_ms': 60.928601771593094, 'mean_ms': 60.93269673486551, 'peak_memory_mib': 1216.6875, 'finite_logits': 1, 'warmup': 5, 'repeats': 30}
+TIMING {'workload': '16x512', 'policy': 'SCORES_SOFTMAX_FP32', 'block_with_attention_protection': 2, 'median_ms': 60.70500612258911, 'mean_ms': 60.7100302974383, 'peak_memory_mib': 1216.6875, 'finite_logits': 1, 'warmup': 5, 'repeats': 30}
+TIMING {'workload': '16x512', 'policy': 'ATT_FULL_FP32', 'block_with_attention_protection': 2, 'median_ms': 62.99192272126675, 'mean_ms': 63.01623955368996, 'peak_memory_mib': 1216.6875, 'finite_logits': 1, 'warmup': 5, 'repeats': 30}
+TIMING {'workload': '16x512', 'policy': 'TOP4', 'block_with_attention_protection': 2, 'median_ms': 69.46058571338654, 'mean_ms': 69.45605141421159, 'peak_memory_mib': 1216.6875, 'finite_logits': 1, 'warmup': 5, 'repeats': 30}
+Saved exp19_results/exp19_timing.csv rows: 16
+EXP 19 FULL COMPLETED

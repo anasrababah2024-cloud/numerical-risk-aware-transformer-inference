@@ -1,0 +1,103 @@
+=== EXPERIMENT 13: CHANNEL-AWARE RISK ===
+GPU: Tesla V100-PCIE-32GB
+Threshold: 62228.799999999996
+Captured batches: 12
+Weight shape: (3072, 768)
+Max weight L1: 1018.9586181640625
+Split: calibration | Batch: 0 | Stress: normal | AMP failure: False
+Split: calibration | Batch: 0 | Stress: scale4 | AMP failure: False
+Split: calibration | Batch: 0 | Stress: scale16 | AMP failure: False
+Split: calibration | Batch: 0 | Stress: offset100 | AMP failure: True
+Split: calibration | Batch: 0 | Stress: near_constant | AMP failure: False
+Split: calibration | Batch: 1 | Stress: normal | AMP failure: False
+Split: calibration | Batch: 1 | Stress: scale4 | AMP failure: False
+Split: calibration | Batch: 1 | Stress: scale16 | AMP failure: False
+Split: calibration | Batch: 1 | Stress: offset100 | AMP failure: True
+Split: calibration | Batch: 1 | Stress: near_constant | AMP failure: False
+Split: calibration | Batch: 2 | Stress: normal | AMP failure: False
+Split: calibration | Batch: 2 | Stress: scale4 | AMP failure: False
+Split: calibration | Batch: 2 | Stress: scale16 | AMP failure: False
+Split: calibration | Batch: 2 | Stress: offset100 | AMP failure: True
+Split: calibration | Batch: 2 | Stress: near_constant | AMP failure: False
+Split: calibration | Batch: 3 | Stress: normal | AMP failure: False
+Split: calibration | Batch: 3 | Stress: scale4 | AMP failure: False
+Split: calibration | Batch: 3 | Stress: scale16 | AMP failure: False
+Split: calibration | Batch: 3 | Stress: offset100 | AMP failure: True
+Split: calibration | Batch: 3 | Stress: near_constant | AMP failure: False
+Split: calibration | Batch: 4 | Stress: normal | AMP failure: False
+Split: calibration | Batch: 4 | Stress: scale4 | AMP failure: False
+Split: calibration | Batch: 4 | Stress: scale16 | AMP failure: False
+Split: calibration | Batch: 4 | Stress: offset100 | AMP failure: True
+Split: calibration | Batch: 4 | Stress: near_constant | AMP failure: False
+Split: calibration | Batch: 5 | Stress: normal | AMP failure: False
+Split: calibration | Batch: 5 | Stress: scale4 | AMP failure: False
+Split: calibration | Batch: 5 | Stress: scale16 | AMP failure: False
+Split: calibration | Batch: 5 | Stress: offset100 | AMP failure: True
+Split: calibration | Batch: 5 | Stress: near_constant | AMP failure: False
+Split: evaluation | Batch: 6 | Stress: normal | AMP failure: False
+Split: evaluation | Batch: 6 | Stress: scale4 | AMP failure: False
+Split: evaluation | Batch: 6 | Stress: scale16 | AMP failure: False
+Split: evaluation | Batch: 6 | Stress: offset100 | AMP failure: True
+Split: evaluation | Batch: 6 | Stress: near_constant | AMP failure: False
+Split: evaluation | Batch: 7 | Stress: normal | AMP failure: False
+Split: evaluation | Batch: 7 | Stress: scale4 | AMP failure: False
+Split: evaluation | Batch: 7 | Stress: scale16 | AMP failure: False
+Split: evaluation | Batch: 7 | Stress: offset100 | AMP failure: True
+Split: evaluation | Batch: 7 | Stress: near_constant | AMP failure: False
+Split: evaluation | Batch: 8 | Stress: normal | AMP failure: False
+Split: evaluation | Batch: 8 | Stress: scale4 | AMP failure: False
+Split: evaluation | Batch: 8 | Stress: scale16 | AMP failure: False
+Split: evaluation | Batch: 8 | Stress: offset100 | AMP failure: True
+Split: evaluation | Batch: 8 | Stress: near_constant | AMP failure: False
+Split: evaluation | Batch: 9 | Stress: normal | AMP failure: False
+Split: evaluation | Batch: 9 | Stress: scale4 | AMP failure: False
+Split: evaluation | Batch: 9 | Stress: scale16 | AMP failure: False
+Split: evaluation | Batch: 9 | Stress: offset100 | AMP failure: True
+Split: evaluation | Batch: 9 | Stress: near_constant | AMP failure: False
+Split: evaluation | Batch: 10 | Stress: normal | AMP failure: False
+Split: evaluation | Batch: 10 | Stress: scale4 | AMP failure: False
+Split: evaluation | Batch: 10 | Stress: scale16 | AMP failure: False
+Split: evaluation | Batch: 10 | Stress: offset100 | AMP failure: True
+Split: evaluation | Batch: 10 | Stress: near_constant | AMP failure: False
+Split: evaluation | Batch: 11 | Stress: normal | AMP failure: False
+Split: evaluation | Batch: 11 | Stress: scale4 | AMP failure: False
+Split: evaluation | Batch: 11 | Stress: scale16 | AMP failure: False
+Split: evaluation | Batch: 11 | Stress: offset100 | AMP failure: True
+Split: evaluation | Batch: 11 | Stress: near_constant | AMP failure: False
+
+=== DETECTION SUMMARY ===
+
+SPLIT: calibration
+global | TP: 6 | FP: 12 | TN: 12 | FN: 0 | Promotions: 0.6 | Remaining nonfinite: 0
+channel | TP: 6 | FP: 12 | TN: 12 | FN: 0 | Promotions: 0.6 | Remaining nonfinite: 0
+token_channel | TP: 6 | FP: 12 | TN: 12 | FN: 0 | Promotions: 0.6 | Remaining nonfinite: 0
+
+SPLIT: evaluation
+global | TP: 6 | FP: 12 | TN: 12 | FN: 0 | Promotions: 0.6 | Remaining nonfinite: 0
+channel | TP: 6 | FP: 12 | TN: 12 | FN: 0 | Promotions: 0.6 | Remaining nonfinite: 0
+token_channel | TP: 6 | FP: 12 | TN: 12 | FN: 0 | Promotions: 0.6 | Remaining nonfinite: 0
+
+=== PERFORMANCE COMPARISON ===
+
+Stress: normal
+AMP GPU kernel path: 0.12902 ms
+FP32 GPU kernel path: 0.17101 ms
+AMP wall: 0.12849 ms
+FP32 wall: 0.17178 ms
+global | Detector GPU: 0.06554 | Controller wall: 0.21783 | Ratio vs AMP: 1.695
+channel | Detector GPU: 0.13312 | Controller wall: 0.28673 | Ratio vs AMP: 2.232
+token_channel | Detector GPU: 0.13107 | Controller wall: 0.28864 | Ratio vs AMP: 2.246
+
+Stress: offset100
+AMP GPU kernel path: 0.1239 ms
+FP32 GPU kernel path: 0.16077 ms
+AMP wall: 0.12428 ms
+FP32 wall: 0.16019 ms
+global | Detector GPU: 0.06451 | Controller wall: 0.24557 | Ratio vs AMP: 1.976
+channel | Detector GPU: 0.1321 | Controller wall: 0.31886 | Ratio vs AMP: 2.566
+token_channel | Detector GPU: 0.13107 | Controller wall: 0.31763 | Ratio vs AMP: 2.556
+
+EXPERIMENT 13 COMPLETED
+Saved channel_risk_results.csv
+Saved channel_risk_summary.csv
+Saved channel_risk_timing.csv
