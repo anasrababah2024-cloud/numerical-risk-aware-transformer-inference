@@ -1,0 +1,49 @@
+=== PROJECT 14: LAYER ANALYSIS ===
+GPU: Tesla V100-PCIE-32GB
+Number of transformer blocks: 6
+Hidden size: 768
+Attention heads: 12
+Model input shape: (2, 128)
+
+Running FP32...
+Running FP16 AMP...
+
+=== LAYER COMPARISON ===
+block_1_ln_1 | AMP dtype: torch.float32 | Max error: 0.0 | RMSE: 0.0 | Relative L2: 0.0 | Finite: True
+block_1_attention | AMP dtype: torch.float16 | Max error: 0.011665 | RMSE: 0.00038 | Relative L2: 0.000286 | Finite: True
+block_1_ln_2 | AMP dtype: torch.float32 | Max error: 0.000769 | RMSE: 5.4e-05 | Relative L2: 0.000382 | Finite: True
+block_1_mlp | AMP dtype: torch.float16 | Max error: 0.087997 | RMSE: 0.000769 | Relative L2: 0.000685 | Finite: True
+block_1_block_output | AMP dtype: torch.float32 | Max error: 0.088013 | RMSE: 0.000749 | Relative L2: 0.000406 | Finite: True
+block_2_ln_1 | AMP dtype: torch.float32 | Max error: 0.003871 | RMSE: 0.000114 | Relative L2: 0.000481 | Finite: True
+block_2_attention | AMP dtype: torch.float16 | Max error: 0.010789 | RMSE: 0.000651 | Relative L2: 0.001386 | Finite: True
+block_2_ln_2 | AMP dtype: torch.float32 | Max error: 0.00103 | RMSE: 0.000114 | Relative L2: 0.000612 | Finite: True
+block_2_mlp | AMP dtype: torch.float16 | Max error: 0.289429 | RMSE: 0.001188 | Relative L2: 0.00024 | Finite: True
+block_2_block_output | AMP dtype: torch.float32 | Max error: 0.286987 | RMSE: 0.001372 | Relative L2: 0.000247 | Finite: True
+block_3_ln_1 | AMP dtype: torch.float32 | Max error: 0.003367 | RMSE: 0.000171 | Relative L2: 0.000596 | Finite: True
+block_3_attention | AMP dtype: torch.float16 | Max error: 0.012016 | RMSE: 0.000834 | Relative L2: 0.001778 | Finite: True
+block_3_ln_2 | AMP dtype: torch.float32 | Max error: 0.002644 | RMSE: 0.000136 | Relative L2: 0.000672 | Finite: True
+block_3_mlp | AMP dtype: torch.float16 | Max error: 0.152695 | RMSE: 0.001089 | Relative L2: 0.001591 | Finite: True
+block_3_block_output | AMP dtype: torch.float32 | Max error: 0.303345 | RMSE: 0.001705 | Relative L2: 0.000286 | Finite: True
+block_4_ln_1 | AMP dtype: torch.float32 | Max error: 0.003384 | RMSE: 0.000215 | Relative L2: 0.000619 | Finite: True
+block_4_attention | AMP dtype: torch.float16 | Max error: 0.030512 | RMSE: 0.001057 | Relative L2: 0.001367 | Finite: True
+block_4_ln_2 | AMP dtype: torch.float32 | Max error: 0.002492 | RMSE: 0.000146 | Relative L2: 0.000758 | Finite: True
+block_4_mlp | AMP dtype: torch.float16 | Max error: 0.028037 | RMSE: 0.001392 | Relative L2: 0.001455 | Finite: True
+block_4_block_output | AMP dtype: torch.float32 | Max error: 0.292847 | RMSE: 0.002155 | Relative L2: 0.000336 | Finite: True
+block_5_ln_1 | AMP dtype: torch.float32 | Max error: 0.004438 | RMSE: 0.000224 | Relative L2: 0.000697 | Finite: True
+block_5_attention | AMP dtype: torch.float16 | Max error: 0.031296 | RMSE: 0.001355 | Relative L2: 0.001239 | Finite: True
+block_5_ln_2 | AMP dtype: torch.float32 | Max error: 0.001788 | RMSE: 0.000149 | Relative L2: 0.000772 | Finite: True
+block_5_mlp | AMP dtype: torch.float16 | Max error: 0.057583 | RMSE: 0.001905 | Relative L2: 0.000988 | Finite: True
+block_5_block_output | AMP dtype: torch.float32 | Max error: 0.30127 | RMSE: 0.003046 | Relative L2: 0.000405 | Finite: True
+block_6_ln_1 | AMP dtype: torch.float32 | Max error: 0.002286 | RMSE: 0.000238 | Relative L2: 0.000796 | Finite: True
+block_6_attention | AMP dtype: torch.float16 | Max error: 0.737061 | RMSE: 0.003308 | Relative L2: 0.000373 | Finite: True
+block_6_ln_2 | AMP dtype: torch.float32 | Max error: 0.001286 | RMSE: 0.000136 | Relative L2: 0.000772 | Finite: True
+block_6_mlp | AMP dtype: torch.float16 | Max error: 0.148819 | RMSE: 0.003072 | Relative L2: 0.001195 | Finite: True
+block_6_block_output | AMP dtype: torch.float32 | Max error: 0.317291 | RMSE: 0.005127 | Relative L2: 0.000408 | Finite: True
+final_layernorm | AMP dtype: torch.float32 | Max error: 0.108116 | RMSE: 0.001526 | Relative L2: 0.000298 | Finite: True
+
+=== FINAL LOGITS ===
+Logit RMSE: 0.024097885936498642
+Top-1 prediction agreement: 0.98828125
+
+LAYER ANALYSIS COMPLETED
+Results saved to transformer_layers.csv

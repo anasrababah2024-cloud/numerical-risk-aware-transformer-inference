@@ -1,0 +1,50 @@
+=== EXPERIMENT 11: MLP DIAGNOSTICS ===
+GPU: Tesla V100-PCIE-32GB
+MLP: GPT2MLP
+Input sequence shape: (12, 128)
+Captured FP32 batches: 6
+First input shape: (2, 128, 768)
+
+====================================
+Stress condition: normal
+Batch: 0 | First AMP failure: none
+Batch: 1 | First AMP failure: none
+Batch: 2 | First AMP failure: none
+Batch: 3 | First AMP failure: none
+Batch: 4 | First AMP failure: none
+Batch: 5 | First AMP failure: none
+
+====================================
+Stress condition: scale16
+Batch: 0 | First AMP failure: none
+Batch: 1 | First AMP failure: none
+Batch: 2 | First AMP failure: none
+Batch: 3 | First AMP failure: none
+Batch: 4 | First AMP failure: none
+Batch: 5 | First AMP failure: none
+
+====================================
+Stress condition: offset100
+Batch: 0 | First AMP failure: c_proj
+Batch: 1 | First AMP failure: c_proj
+Batch: 2 | First AMP failure: c_proj
+Batch: 3 | First AMP failure: c_proj
+Batch: 4 | First AMP failure: c_proj
+Batch: 5 | First AMP failure: c_proj
+
+=== NUMERICAL STAGE SUMMARY ===
+Stress: normal | Stage: input | AMP failing batches: 0 | Largest FP32 magnitude: 13.3061
+Stress: normal | Stage: c_fc | AMP failing batches: 0 | Largest FP32 magnitude: 41.0919
+Stress: normal | Stage: gelu | AMP failing batches: 0 | Largest FP32 magnitude: 41.0919
+Stress: normal | Stage: c_proj | AMP failing batches: 0 | Largest FP32 magnitude: 1568.2963
+Stress: scale16 | Stage: input | AMP failing batches: 0 | Largest FP32 magnitude: 212.8982
+Stress: scale16 | Stage: c_fc | AMP failing batches: 0 | Largest FP32 magnitude: 642.939
+Stress: scale16 | Stage: gelu | AMP failing batches: 0 | Largest FP32 magnitude: 642.939
+Stress: scale16 | Stage: c_proj | AMP failing batches: 0 | Largest FP32 magnitude: 24862.7812
+Stress: offset100 | Stage: input | AMP failing batches: 0 | Largest FP32 magnitude: 113.3061
+Stress: offset100 | Stage: c_fc | AMP failing batches: 0 | Largest FP32 magnitude: 16267.582
+Stress: offset100 | Stage: gelu | AMP failing batches: 0 | Largest FP32 magnitude: 3875.9602
+Stress: offset100 | Stage: c_proj | AMP failing batches: 6 | Largest FP32 magnitude: 66049.0625
+
+EXPERIMENT 11 COMPLETED
+Results saved to mlp_diagnostics.csv

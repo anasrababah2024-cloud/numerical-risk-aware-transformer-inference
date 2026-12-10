@@ -1,0 +1,4 @@
+  File "/home/kunet.ae/100069421/research/project14/gpu_test.py", line 1
+    import torch import time print("PyTorch version:", torch.__version__) print("CUDA available:", 
+                 ^^^^^^
+SyntaxError: invalid syntax

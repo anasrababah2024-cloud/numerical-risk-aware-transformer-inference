@@ -1,0 +1,122 @@
+=== EXPERIMENT 17: FINAL PRECISION VALIDATION ===
+GPU: Tesla V100-PCIE-32GB
+Validation token count: 248461
+Test token count: 284614
+Calibration batches: 6
+Test stress batches: 8
+Test quality batches: 128
+
+=== BLOCK 5 DIAGNOSTICS: VALIDATION ONLY ===
+Validation batch 0 first failure: c_proj
+Validation batch 1 first failure: c_proj
+Validation batch 2 first failure: c_proj
+Validation batch 3 first failure: c_proj
+Validation batch 4 first failure: c_proj
+Validation batch 5 first failure: c_proj
+Saved: exp17_block5_diagnosis.csv
+
+=== CANDIDATE CALIBRATION: VALIDATION ONLY ===
+Saved: exp17_calibration.csv
+Calibration scores: {'Top4_FC': {'rescues': 0, 'introduced': 0}, 'Top4_PROJ': {'rescues': 12, 'introduced': 0}}
+Chosen candidate: Top4_PROJ
+Frozen Top4 policy: ('B2.c_proj', 'B3.c_proj', 'B6.c_proj', 'B5.c_proj')
+
+=== FINAL STRESS EVALUATION: TEST ONLY ===
+Block 1 offset 90.0 completed
+Block 1 offset 105.0 completed
+Block 1 offset 120.0 completed
+Block 1 offset 140.0 completed
+Block 1 offset 155.0 completed
+Block 1 offset 175.0 completed
+Block 1 offset 200.0 completed
+Block 1 scale 16.0 completed
+Block 1 near_constant 0.001 completed
+Block 2 offset 90.0 completed
+Block 2 offset 105.0 completed
+Block 2 offset 120.0 completed
+Block 2 offset 140.0 completed
+Block 2 offset 155.0 completed
+Block 2 offset 175.0 completed
+Block 2 offset 200.0 completed
+Block 2 scale 16.0 completed
+Block 2 near_constant 0.001 completed
+Block 3 offset 90.0 completed
+Block 3 offset 105.0 completed
+Block 3 offset 120.0 completed
+Block 3 offset 140.0 completed
+Block 3 offset 155.0 completed
+Block 3 offset 175.0 completed
+Block 3 offset 200.0 completed
+Block 3 scale 16.0 completed
+Block 3 near_constant 0.001 completed
+Block 4 offset 90.0 completed
+Block 4 offset 105.0 completed
+Block 4 offset 120.0 completed
+Block 4 offset 140.0 completed
+Block 4 offset 155.0 completed
+Block 4 offset 175.0 completed
+Block 4 offset 200.0 completed
+Block 4 scale 16.0 completed
+Block 4 near_constant 0.001 completed
+Block 5 offset 90.0 completed
+Block 5 offset 105.0 completed
+Block 5 offset 120.0 completed
+Block 5 offset 140.0 completed
+Block 5 offset 155.0 completed
+Block 5 offset 175.0 completed
+Block 5 offset 200.0 completed
+Block 5 scale 16.0 completed
+Block 5 near_constant 0.001 completed
+Block 6 offset 90.0 completed
+Block 6 offset 105.0 completed
+Block 6 offset 120.0 completed
+Block 6 offset 140.0 completed
+Block 6 offset 155.0 completed
+Block 6 offset 175.0 completed
+Block 6 offset 200.0 completed
+Block 6 scale 16.0 completed
+Block 6 near_constant 0.001 completed
+Saved: exp17_stress_cases.csv
+Stress summary: {'policy': 'FP32', 'total_cases': 432, 'eligible_fp32_finite_cases': 432, 'amp_failures': 184, 'policy_failures': 0, 'rescued': 184, 'introduced': 0, 'failure_rate': 0.0}
+Stress summary: {'policy': 'AMP', 'total_cases': 432, 'eligible_fp32_finite_cases': 432, 'amp_failures': 184, 'policy_failures': 184, 'rescued': 0, 'introduced': 0, 'failure_rate': 0.42592592592592593}
+Stress summary: {'policy': 'Top2', 'total_cases': 432, 'eligible_fp32_finite_cases': 432, 'amp_failures': 184, 'policy_failures': 80, 'rescued': 104, 'introduced': 0, 'failure_rate': 0.18518518518518517}
+Stress summary: {'policy': 'Top3', 'total_cases': 432, 'eligible_fp32_finite_cases': 432, 'amp_failures': 184, 'policy_failures': 40, 'rescued': 144, 'introduced': 0, 'failure_rate': 0.09259259259259259}
+Stress summary: {'policy': 'SelectedTop4', 'total_cases': 432, 'eligible_fp32_finite_cases': 432, 'amp_failures': 184, 'policy_failures': 16, 'rescued': 168, 'introduced': 0, 'failure_rate': 0.037037037037037035}
+Saved: exp17_stress_summary.csv
+
+=== FINAL QUALITY EVALUATION: TEST ONLY ===
+Quality batches: 16 / 128
+Quality batches: 32 / 128
+Quality batches: 48 / 128
+Quality batches: 64 / 128
+Quality batches: 80 / 128
+Quality batches: 96 / 128
+Quality batches: 112 / 128
+Quality batches: 128 / 128
+Quality: {'policy': 'FP32', 'bad_batches': 0, 'evaluated_tokens': 32512, 'nll': 4.583955057024017, 'ppl': 97.90083288657426, 'logit_rmse': 0.0, 'top1_agreement': 1.0}
+Quality: {'policy': 'AMP', 'bad_batches': 0, 'evaluated_tokens': 32512, 'nll': 4.584086861197404, 'ppl': 97.91373747534743, 'logit_rmse': 0.026413353061862984, 'top1_agreement': 0.9890501968503937}
+Quality: {'policy': 'Top2', 'bad_batches': 0, 'evaluated_tokens': 32512, 'nll': 4.58404380317748, 'ppl': 97.9095215944528, 'logit_rmse': 0.026107210024513126, 'top1_agreement': 0.9888348917322834}
+Quality: {'policy': 'Top3', 'bad_batches': 0, 'evaluated_tokens': 32512, 'nll': 4.584019018909124, 'ppl': 97.90709500866562, 'logit_rmse': 0.025974067377297787, 'top1_agreement': 0.9889886811023622}
+Quality: {'policy': 'SelectedTop4', 'bad_batches': 0, 'evaluated_tokens': 32512, 'nll': 4.5840686944526015, 'ppl': 97.91195871762321, 'logit_rmse': 0.025749035153562687, 'top1_agreement': 0.9889579232283464}
+Saved: exp17_quality.csv
+
+=== FINAL LATENCY AND MEMORY BENCHMARK ===
+Timing: {'batch_size': 2, 'seq_len': 128, 'tokens_per_forward': 256, 'policy': 'FP32', 'median_ms': 5.4070428013801575, 'p10_ms': 5.394361913204193, 'p90_ms': 5.422603338956833, 'ratio_vs_amp': 0.9585476778477483, 'speedup_vs_fp32': 1.0, 'peak_allocated_mib': 464.30712890625}
+Timing: {'batch_size': 2, 'seq_len': 128, 'tokens_per_forward': 256, 'policy': 'AMP', 'median_ms': 5.640869960188866, 'p10_ms': 5.627475678920746, 'p90_ms': 5.656678229570389, 'ratio_vs_amp': 1.0, 'speedup_vs_fp32': 0.9585476778477483, 'peak_allocated_mib': 513.2216796875}
+Timing: {'batch_size': 2, 'seq_len': 128, 'tokens_per_forward': 256, 'policy': 'Top2', 'median_ms': 5.657762289047241, 'p10_ms': 5.647644400596619, 'p90_ms': 5.670815706253052, 'ratio_vs_amp': 1.0029946318524616, 'speedup_vs_fp32': 0.9556857508572874, 'peak_allocated_mib': 513.2216796875}
+Timing: {'batch_size': 2, 'seq_len': 128, 'tokens_per_forward': 256, 'policy': 'Top3', 'median_ms': 5.662703886628151, 'p10_ms': 5.652628839015961, 'p90_ms': 5.679093301296234, 'ratio_vs_amp': 1.003870666509489, 'speedup_vs_fp32': 0.954851765099053, 'peak_allocated_mib': 513.2216796875}
+Timing: {'batch_size': 2, 'seq_len': 128, 'tokens_per_forward': 256, 'policy': 'SelectedTop4', 'median_ms': 5.671229213476181, 'p10_ms': 5.658216774463654, 'p90_ms': 5.686450749635696, 'ratio_vs_amp': 1.0053820161609077, 'speedup_vs_fp32': 0.9534163755066972, 'peak_allocated_mib': 513.2216796875}
+Timing: {'batch_size': 8, 'seq_len': 256, 'tokens_per_forward': 2048, 'policy': 'FP32', 'median_ms': 31.464440748095512, 'p10_ms': 31.335845589637756, 'p90_ms': 31.581778079271317, 'ratio_vs_amp': 2.2742648169544806, 'speedup_vs_fp32': 1.0, 'peak_allocated_mib': 983.98046875}
+Timing: {'batch_size': 8, 'seq_len': 256, 'tokens_per_forward': 2048, 'policy': 'AMP', 'median_ms': 13.834994286298752, 'p10_ms': 13.795863837003708, 'p90_ms': 13.86949047446251, 'ratio_vs_amp': 1.0, 'speedup_vs_fp32': 2.2742648169544806, 'peak_allocated_mib': 864.6640625}
+Timing: {'batch_size': 8, 'seq_len': 256, 'tokens_per_forward': 2048, 'policy': 'Top2', 'median_ms': 14.851368963718414, 'p10_ms': 14.821864664554596, 'p90_ms': 14.941729605197906, 'ratio_vs_amp': 1.0734640475006347, 'speedup_vs_fp32': 2.1186222512525603, 'peak_allocated_mib': 864.6640625}
+Timing: {'batch_size': 8, 'seq_len': 256, 'tokens_per_forward': 2048, 'policy': 'Top3', 'median_ms': 15.331348404288292, 'p10_ms': 15.29381051659584, 'p90_ms': 15.764907002449036, 'ratio_vs_amp': 1.1081571908903085, 'speedup_vs_fp32': 2.052294417840943, 'peak_allocated_mib': 864.6640625}
+Timing: {'batch_size': 8, 'seq_len': 256, 'tokens_per_forward': 2048, 'policy': 'SelectedTop4', 'median_ms': 15.84322564303875, 'p10_ms': 15.82193374633789, 'p90_ms': 16.055218875408173, 'ratio_vs_amp': 1.1451559223792969, 'speedup_vs_fp32': 1.9859870367951533, 'peak_allocated_mib': 864.6640625}
+Timing: {'batch_size': 16, 'seq_len': 512, 'tokens_per_forward': 8192, 'policy': 'FP32', 'median_ms': 122.9487769305706, 'p10_ms': 122.11267650127411, 'p90_ms': 125.1119114458561, 'ratio_vs_amp': 2.5961194462487356, 'speedup_vs_fp32': 1.0, 'peak_allocated_mib': 2768.875}
+Timing: {'batch_size': 16, 'seq_len': 512, 'tokens_per_forward': 8192, 'policy': 'AMP', 'median_ms': 47.35867492854595, 'p10_ms': 46.8968041241169, 'p90_ms': 48.03629219532013, 'ratio_vs_amp': 1.0, 'speedup_vs_fp32': 2.5961194462487356, 'peak_allocated_mib': 2069.609375}
+Timing: {'batch_size': 16, 'seq_len': 512, 'tokens_per_forward': 8192, 'policy': 'Top2', 'median_ms': 51.90395191311836, 'p10_ms': 51.59183591604233, 'p90_ms': 52.95421928167343, 'ratio_vs_amp': 1.0959755945754448, 'speedup_vs_fp32': 2.3687748697126887, 'peak_allocated_mib': 2069.609375}
+Timing: {'batch_size': 16, 'seq_len': 512, 'tokens_per_forward': 8192, 'policy': 'Top3', 'median_ms': 54.18761260807514, 'p10_ms': 53.926918655633926, 'p90_ms': 54.81182038784027, 'ratio_vs_amp': 1.1441961306948005, 'speedup_vs_fp32': 2.268946185539249, 'peak_allocated_mib': 2069.609375}
+Timing: {'batch_size': 16, 'seq_len': 512, 'tokens_per_forward': 8192, 'policy': 'SelectedTop4', 'median_ms': 56.467536836862564, 'p10_ms': 56.29875510931015, 'p90_ms': 56.66588991880417, 'ratio_vs_amp': 1.1923377696284772, 'speedup_vs_fp32': 2.1773355775332566, 'peak_allocated_mib': 2069.609375}
+Saved: exp17_timing.csv
+
+EXPERIMENT 17 COMPLETED
+Selected Top4: Top4_PROJ
