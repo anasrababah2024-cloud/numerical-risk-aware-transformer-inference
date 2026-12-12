@@ -1,0 +1,78 @@
+EXPERIMENT 22: UNSEEN STRESS VALIDATION
+New perturbations: [('negative_offset', 45.0), ('negative_offset', 95.0), ('negative_offset', 145.0), ('multiply', 8.0), ('multiply', 24.0), ('multiply', -8.0), ('alternate_channels', 60.0), ('alternate_channels', 120.0), ('sparse_channels', 170.0)]
+Frozen MLP blocks: [2, 3, 5, 6]
+Frozen attention output blocks: [1, 6]
+Token windows: 160000 180000
+GPU: Tesla V100-PCIE-32GB torch: 2.14.1+cu126
+transformers: 5.20.2
+Replay maximum difference: normal 0.0
+Replay passed: normal 0.0
+Replay passed: offset 60.0
+Causal mask passed: SCORE_ALL (6 blocks)
+Causal mask passed: COMBINED (6 blocks)
+Causal mask passed: EXTENDED_B1_B6 (6 blocks)
+Causal mask passed: EXTENDED_ALL_PROJ (6 blocks)
+Causal mask passed: COMBINED_FULL_ATT (6 blocks)
+TESTING: attention BLOCK: 1
+TESTING: attention BLOCK: 2
+TESTING: attention BLOCK: 3
+TESTING: attention BLOCK: 4
+TESTING: attention BLOCK: 5
+TESTING: attention BLOCK: 6
+SAVED: exp22_results/exp22_cases.csv ROWS: 1512
+No rows for exp22_results/exp22_residual_diagnostics.csv
+TESTING: mlp BLOCK: 1
+TESTING: mlp BLOCK: 2
+TESTING: mlp BLOCK: 3
+TESTING: mlp BLOCK: 4
+TESTING: mlp BLOCK: 5
+TESTING: mlp BLOCK: 6
+SAVED: exp22_results/exp22_cases.csv ROWS: 3024
+No rows for exp22_results/exp22_residual_diagnostics.csv
+SUMMARY: {'location': 'attention', 'policy': 'FP32', 'total_cases': 216, 'fp32_nonfinite_cases': 0, 'eligible_cases': 216, 'amp_failures': 163, 'policy_failures': 0, 'rescued': 163, 'introduced': 0, 'mean_finite_rmse': 0.0, 'finite_rmse_cases': 216}
+SUMMARY: {'location': 'attention', 'policy': 'AMP', 'total_cases': 216, 'fp32_nonfinite_cases': 0, 'eligible_cases': 216, 'amp_failures': 163, 'policy_failures': 163, 'rescued': 0, 'introduced': 0, 'mean_finite_rmse': 0.2925704004910757, 'finite_rmse_cases': 53}
+SUMMARY: {'location': 'attention', 'policy': 'MLP_TOP4', 'total_cases': 216, 'fp32_nonfinite_cases': 0, 'eligible_cases': 216, 'amp_failures': 163, 'policy_failures': 163, 'rescued': 0, 'introduced': 0, 'mean_finite_rmse': 0.28764866629861435, 'finite_rmse_cases': 53}
+SUMMARY: {'location': 'attention', 'policy': 'COMBINED', 'total_cases': 216, 'fp32_nonfinite_cases': 0, 'eligible_cases': 216, 'amp_failures': 163, 'policy_failures': 4, 'rescued': 159, 'introduced': 0, 'mean_finite_rmse': 0.1129767402198236, 'finite_rmse_cases': 212}
+SUMMARY: {'location': 'attention', 'policy': 'EXTENDED_B1_B6', 'total_cases': 216, 'fp32_nonfinite_cases': 0, 'eligible_cases': 216, 'amp_failures': 163, 'policy_failures': 0, 'rescued': 163, 'introduced': 0, 'mean_finite_rmse': 0.11105705013593521, 'finite_rmse_cases': 216}
+SUMMARY: {'location': 'attention', 'policy': 'EXTENDED_ALL_PROJ', 'total_cases': 216, 'fp32_nonfinite_cases': 0, 'eligible_cases': 216, 'amp_failures': 163, 'policy_failures': 0, 'rescued': 163, 'introduced': 0, 'mean_finite_rmse': 0.1085560949782289, 'finite_rmse_cases': 216}
+SUMMARY: {'location': 'attention', 'policy': 'COMBINED_FULL_ATT', 'total_cases': 216, 'fp32_nonfinite_cases': 0, 'eligible_cases': 216, 'amp_failures': 163, 'policy_failures': 0, 'rescued': 163, 'introduced': 0, 'mean_finite_rmse': 0.06350177821823982, 'finite_rmse_cases': 216}
+SUMMARY: {'location': 'mlp', 'policy': 'FP32', 'total_cases': 216, 'fp32_nonfinite_cases': 0, 'eligible_cases': 216, 'amp_failures': 44, 'policy_failures': 0, 'rescued': 44, 'introduced': 0, 'mean_finite_rmse': 0.0, 'finite_rmse_cases': 216}
+SUMMARY: {'location': 'mlp', 'policy': 'AMP', 'total_cases': 216, 'fp32_nonfinite_cases': 0, 'eligible_cases': 216, 'amp_failures': 44, 'policy_failures': 44, 'rescued': 0, 'introduced': 0, 'mean_finite_rmse': 0.014395786711924471, 'finite_rmse_cases': 172}
+SUMMARY: {'location': 'mlp', 'policy': 'MLP_TOP4', 'total_cases': 216, 'fp32_nonfinite_cases': 0, 'eligible_cases': 216, 'amp_failures': 44, 'policy_failures': 4, 'rescued': 40, 'introduced': 0, 'mean_finite_rmse': 0.01171555502542277, 'finite_rmse_cases': 212}
+SUMMARY: {'location': 'mlp', 'policy': 'COMBINED', 'total_cases': 216, 'fp32_nonfinite_cases': 0, 'eligible_cases': 216, 'amp_failures': 44, 'policy_failures': 4, 'rescued': 40, 'introduced': 0, 'mean_finite_rmse': 0.011767690390664732, 'finite_rmse_cases': 212}
+SUMMARY: {'location': 'mlp', 'policy': 'EXTENDED_B1_B6', 'total_cases': 216, 'fp32_nonfinite_cases': 0, 'eligible_cases': 216, 'amp_failures': 44, 'policy_failures': 4, 'rescued': 40, 'introduced': 0, 'mean_finite_rmse': 0.011454862958690117, 'finite_rmse_cases': 212}
+SUMMARY: {'location': 'mlp', 'policy': 'EXTENDED_ALL_PROJ', 'total_cases': 216, 'fp32_nonfinite_cases': 0, 'eligible_cases': 216, 'amp_failures': 44, 'policy_failures': 4, 'rescued': 40, 'introduced': 0, 'mean_finite_rmse': 0.011605888937889898, 'finite_rmse_cases': 212}
+SUMMARY: {'location': 'mlp', 'policy': 'COMBINED_FULL_ATT', 'total_cases': 216, 'fp32_nonfinite_cases': 0, 'eligible_cases': 216, 'amp_failures': 44, 'policy_failures': 4, 'rescued': 40, 'introduced': 0, 'mean_finite_rmse': 0.010686433197543869, 'finite_rmse_cases': 212}
+SUMMARY: {'location': 'both', 'policy': 'FP32', 'total_cases': 432, 'fp32_nonfinite_cases': 0, 'eligible_cases': 432, 'amp_failures': 207, 'policy_failures': 0, 'rescued': 207, 'introduced': 0, 'mean_finite_rmse': 0.0, 'finite_rmse_cases': 432}
+SUMMARY: {'location': 'both', 'policy': 'AMP', 'total_cases': 432, 'fp32_nonfinite_cases': 0, 'eligible_cases': 432, 'amp_failures': 207, 'policy_failures': 207, 'rescued': 0, 'introduced': 0, 'mean_finite_rmse': 0.07992136240212454, 'finite_rmse_cases': 225}
+SUMMARY: {'location': 'both', 'policy': 'MLP_TOP4', 'total_cases': 432, 'fp32_nonfinite_cases': 0, 'eligible_cases': 432, 'amp_failures': 207, 'policy_failures': 167, 'rescued': 40, 'introduced': 0, 'mean_finite_rmse': 0.06690217728006109, 'finite_rmse_cases': 265}
+SUMMARY: {'location': 'both', 'policy': 'COMBINED', 'total_cases': 432, 'fp32_nonfinite_cases': 0, 'eligible_cases': 432, 'amp_failures': 207, 'policy_failures': 8, 'rescued': 199, 'introduced': 0, 'mean_finite_rmse': 0.062372215305244165, 'finite_rmse_cases': 424}
+SUMMARY: {'location': 'both', 'policy': 'EXTENDED_B1_B6', 'total_cases': 432, 'fp32_nonfinite_cases': 0, 'eligible_cases': 432, 'amp_failures': 207, 'policy_failures': 4, 'rescued': 203, 'introduced': 0, 'mean_finite_rmse': 0.06172138732851474, 'finite_rmse_cases': 428}
+SUMMARY: {'location': 'both', 'policy': 'EXTENDED_ALL_PROJ', 'total_cases': 432, 'fp32_nonfinite_cases': 0, 'eligible_cases': 432, 'amp_failures': 207, 'policy_failures': 4, 'rescued': 203, 'introduced': 0, 'mean_finite_rmse': 0.060534030304042294, 'finite_rmse_cases': 428}
+SUMMARY: {'location': 'both', 'policy': 'COMBINED_FULL_ATT', 'total_cases': 432, 'fp32_nonfinite_cases': 0, 'eligible_cases': 432, 'amp_failures': 207, 'policy_failures': 4, 'rescued': 203, 'introduced': 0, 'mean_finite_rmse': 0.03734090638555865, 'finite_rmse_cases': 428}
+SAVED: exp22_results/exp22_summary.csv ROWS: 21
+QUALITY BATCH: 1 / 16
+QUALITY BATCH: 2 / 16
+QUALITY BATCH: 3 / 16
+QUALITY BATCH: 4 / 16
+QUALITY BATCH: 5 / 16
+QUALITY BATCH: 6 / 16
+QUALITY BATCH: 7 / 16
+QUALITY BATCH: 8 / 16
+QUALITY BATCH: 9 / 16
+QUALITY BATCH: 10 / 16
+QUALITY BATCH: 11 / 16
+QUALITY BATCH: 12 / 16
+QUALITY BATCH: 13 / 16
+QUALITY BATCH: 14 / 16
+QUALITY BATCH: 15 / 16
+QUALITY BATCH: 16 / 16
+QUALITY SUMMARY: {'policy': 'FP32', 'next_token_targets': 16256, 'nonfinite_batches': 0, 'perplexity': 100.14755394920076, 'logit_rmse': 0.0, 'top1_agreement': 1.0}
+QUALITY SUMMARY: {'policy': 'AMP', 'next_token_targets': 16256, 'nonfinite_batches': 0, 'perplexity': 100.12061073928291, 'logit_rmse': 0.02578413221622447, 'top1_agreement': 0.9880659448818898}
+QUALITY SUMMARY: {'policy': 'MLP_TOP4', 'next_token_targets': 16256, 'nonfinite_batches': 0, 'perplexity': 100.14156193208981, 'logit_rmse': 0.024945253115515115, 'top1_agreement': 0.9877583661417323}
+QUALITY SUMMARY: {'policy': 'COMBINED', 'next_token_targets': 16256, 'nonfinite_batches': 0, 'perplexity': 100.1410836690661, 'logit_rmse': 0.02427408508815706, 'top1_agreement': 0.9884350393700787}
+QUALITY SUMMARY: {'policy': 'EXTENDED_B1_B6', 'next_token_targets': 16256, 'nonfinite_batches': 0, 'perplexity': 100.1512901172332, 'logit_rmse': 0.024156802211262218, 'top1_agreement': 0.9882504921259843}
+QUALITY SUMMARY: {'policy': 'EXTENDED_ALL_PROJ', 'next_token_targets': 16256, 'nonfinite_batches': 0, 'perplexity': 100.14072873320431, 'logit_rmse': 0.024181525581022694, 'top1_agreement': 0.9885580708661418}
+QUALITY SUMMARY: {'policy': 'COMBINED_FULL_ATT', 'next_token_targets': 16256, 'nonfinite_batches': 0, 'perplexity': 100.14128219306279, 'logit_rmse': 0.022074475582051032, 'top1_agreement': 0.9879429133858267}
+SAVED: exp22_results/exp22_holdout_quality.csv ROWS: 7
+EXPERIMENT 22 FULL COMPLETED
