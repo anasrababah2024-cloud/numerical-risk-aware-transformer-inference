@@ -41,6 +41,8 @@ The 432 cases represent **nine perturbations × two sublayer types × six blocks
 
 ## Repository guide
 
+- **[Final reproduction package](reproduction/README.md):** start here to rerun Experiments 21 and 22 with original inputs and reference results.
+
 - [Original HPC archive](https://drive.google.com/drive/folders/1YswzYN52pijHeGuPtfxXf5xtqSTcDJWC): original scripts, SLURM files, CSV outputs, and logs.
 - [Experiment index](docs/experiment_index.md): scientific stages and paper/result crosswalk.
 - [Reproduction guide](docs/reproduction_guide.md): KU HPC workflow and validation requirements.

@@ -1,0 +1,7 @@
+# Recorded core versions from historical GPU logs; not a full pip freeze.
+# Install torch with the matching CUDA 12.6 wheel index first.
+torch==2.14.1+cu126
+transformers==5.20.2
+datasets
+safetensors
+matplotlib

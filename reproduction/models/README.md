@@ -1,0 +1,1 @@
+The original model.safetensors is 327,657,928 bytes and is not committed to normal Git history. Run python prepare_model.py from reproduction/ to obtain public DistilGPT-2. The original checkpoint revision/hash was not recorded; exact byte equivalence to the archive is not verified.
