@@ -1,0 +1,38 @@
+GPU: Tesla V100-PCIE-32GB torch: 2.14.1+cu126
+transformers: 5.20.2
+Replay maximum difference: normal 0.0
+Replay passed: normal 0.0
+Replay passed: offset 60.0
+Causal mask passed: SCORE_ALL (6 blocks)
+Causal mask passed: COMBINED (6 blocks)
+Causal mask passed: EXTENDED_B1_B6 (6 blocks)
+Causal mask passed: EXTENDED_ALL_PROJ (6 blocks)
+Causal mask passed: COMBINED_FULL_ATT (6 blocks)
+RUN smoke attention 1
+RUN smoke attention 2
+RUN smoke attention 6
+RUN smoke mlp 1
+RUN smoke mlp 2
+RUN smoke mlp 6
+SAVED exp21_results/exp21_cases.csv 162
+SAVED exp21_results/exp21_stages.csv 18
+SAVED exp21_results/exp21_summary.csv 18
+SUMMARY {'split': 'smoke', 'location': 'attention', 'policy': 'FP32', 'cases': 9, 'amp_failures': 9, 'failures': 0, 'rescued': 9, 'introduced': 0, 'finite_rmse_mean': 0.0, 'rmse_cases': 9}
+SUMMARY {'split': 'smoke', 'location': 'attention', 'policy': 'AMP', 'cases': 9, 'amp_failures': 9, 'failures': 9, 'rescued': 0, 'introduced': 0, 'finite_rmse_mean': nan, 'rmse_cases': 0}
+SUMMARY {'split': 'smoke', 'location': 'attention', 'policy': 'REPLAY_AMP', 'cases': 9, 'amp_failures': 9, 'failures': 9, 'rescued': 0, 'introduced': 0, 'finite_rmse_mean': nan, 'rmse_cases': 0}
+SUMMARY {'split': 'smoke', 'location': 'attention', 'policy': 'MLP_TOP4', 'cases': 9, 'amp_failures': 9, 'failures': 9, 'rescued': 0, 'introduced': 0, 'finite_rmse_mean': nan, 'rmse_cases': 0}
+SUMMARY {'split': 'smoke', 'location': 'attention', 'policy': 'SCORE_ALL', 'cases': 9, 'amp_failures': 9, 'failures': 3, 'rescued': 6, 'introduced': 0, 'finite_rmse_mean': 0.009576993761584163, 'rmse_cases': 6}
+SUMMARY {'split': 'smoke', 'location': 'attention', 'policy': 'COMBINED', 'cases': 9, 'amp_failures': 9, 'failures': 3, 'rescued': 6, 'introduced': 0, 'finite_rmse_mean': 0.009736966574564576, 'rmse_cases': 6}
+SUMMARY {'split': 'smoke', 'location': 'attention', 'policy': 'EXTENDED_B1_B6', 'cases': 9, 'amp_failures': 9, 'failures': 0, 'rescued': 9, 'introduced': 0, 'finite_rmse_mean': 0.010144917294383049, 'rmse_cases': 9}
+SUMMARY {'split': 'smoke', 'location': 'attention', 'policy': 'EXTENDED_ALL_PROJ', 'cases': 9, 'amp_failures': 9, 'failures': 0, 'rescued': 9, 'introduced': 0, 'finite_rmse_mean': 0.00970321898866031, 'rmse_cases': 9}
+SUMMARY {'split': 'smoke', 'location': 'attention', 'policy': 'COMBINED_FULL_ATT', 'cases': 9, 'amp_failures': 9, 'failures': 0, 'rescued': 9, 'introduced': 0, 'finite_rmse_mean': 0.006211656999463837, 'rmse_cases': 9}
+SUMMARY {'split': 'smoke', 'location': 'mlp', 'policy': 'FP32', 'cases': 9, 'amp_failures': 4, 'failures': 0, 'rescued': 4, 'introduced': 0, 'finite_rmse_mean': 0.0, 'rmse_cases': 9}
+SUMMARY {'split': 'smoke', 'location': 'mlp', 'policy': 'AMP', 'cases': 9, 'amp_failures': 4, 'failures': 4, 'rescued': 0, 'introduced': 0, 'finite_rmse_mean': 0.012540391087532044, 'rmse_cases': 5}
+SUMMARY {'split': 'smoke', 'location': 'mlp', 'policy': 'REPLAY_AMP', 'cases': 9, 'amp_failures': 4, 'failures': 4, 'rescued': 0, 'introduced': 0, 'finite_rmse_mean': 0.012540391087532044, 'rmse_cases': 5}
+SUMMARY {'split': 'smoke', 'location': 'mlp', 'policy': 'MLP_TOP4', 'cases': 9, 'amp_failures': 4, 'failures': 0, 'rescued': 4, 'introduced': 0, 'finite_rmse_mean': 0.01630412236166497, 'rmse_cases': 9}
+SUMMARY {'split': 'smoke', 'location': 'mlp', 'policy': 'SCORE_ALL', 'cases': 9, 'amp_failures': 4, 'failures': 4, 'rescued': 0, 'introduced': 0, 'finite_rmse_mean': 0.012577832583338023, 'rmse_cases': 5}
+SUMMARY {'split': 'smoke', 'location': 'mlp', 'policy': 'COMBINED', 'cases': 9, 'amp_failures': 4, 'failures': 0, 'rescued': 4, 'introduced': 0, 'finite_rmse_mean': 0.016334615803013246, 'rmse_cases': 9}
+SUMMARY {'split': 'smoke', 'location': 'mlp', 'policy': 'EXTENDED_B1_B6', 'cases': 9, 'amp_failures': 4, 'failures': 0, 'rescued': 4, 'introduced': 0, 'finite_rmse_mean': 0.016303384961146448, 'rmse_cases': 9}
+SUMMARY {'split': 'smoke', 'location': 'mlp', 'policy': 'EXTENDED_ALL_PROJ', 'cases': 9, 'amp_failures': 4, 'failures': 0, 'rescued': 4, 'introduced': 0, 'finite_rmse_mean': 0.016317359870299697, 'rmse_cases': 9}
+SUMMARY {'split': 'smoke', 'location': 'mlp', 'policy': 'COMBINED_FULL_ATT', 'cases': 9, 'amp_failures': 4, 'failures': 0, 'rescued': 4, 'introduced': 0, 'finite_rmse_mean': 0.016364941554557946, 'rmse_cases': 9}
+EXPERIMENT 21 SMOKE COMPLETED
