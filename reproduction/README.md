@@ -31,6 +31,4 @@ For KU HPC, submit from this directory using sbatch --account=YOUR_AUTHORIZED_AC
 
 [Reference CSVs](reference_results/) are unchanged historical results. Compare exp21_results and exp22_results against them; do not overwrite reference_results. The final 16x512 latency medians were 141.31 ms FP32, 60.01 ms AMP, 74.95 ms EXTENDED_B1_B6. Holdout results: 207 AMP failures, 4 protected failures, 203 rescues, zero introduced failures, 432 eligible stress cases. These are controlled perturbations, not natural text failure rates. Timing varies across runs.
 
-## Provenance and limits
 
-Experiment 21 source is explicitly marked restored; exact execution-equivalence to the historical job is not independently verified. This package has not been executed on a GPU since assembly. Successful historical job IDs: 11862334 (Exp21), 11867839 (Exp22); original logs remain under the corresponding experiment directories. This package reproduces the final experiments, not all earlier calibration or detector experiments. See [limitations](../docs/known_limitations.md).
