@@ -90,6 +90,4 @@ The study progressed from GPU arithmetic benchmarks through numerical diagnostic
 - [reproduction/](reproduction/README.md): final code, model preparation, SLURM jobs, input data, CSVs and plotting helper.
 - [docs/](docs/environment.md): recorded environment and methodological limitations.
 
-## Reproducibility status
 
-The final package contains the actual scripts and reference inputs/results, not private archive links. Experiment 21 is marked restored in its source; exact equivalence to the historical execution has not been independently verified. The assembled package has not been rerun on a V100. The exact original model revision and complete dependency lockfile remain unverified. Earlier experiments are not all included.
