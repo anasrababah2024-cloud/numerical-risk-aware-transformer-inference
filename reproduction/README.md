@@ -31,4 +31,6 @@ For KU HPC, submit from this directory using sbatch --account=YOUR_AUTHORIZED_AC
 
 [Reference CSVs](reference_results/) are unchanged historical results. Compare exp21_results and exp22_results against them; do not overwrite reference_results. The final 16x512 latency medians were 141.31 ms FP32, 60.01 ms AMP, 74.95 ms EXTENDED_B1_B6. Holdout results: 207 AMP failures, 4 protected failures, 203 rescues, zero introduced failures, 432 eligible stress cases. These are controlled perturbations, not natural text failure rates. Timing varies across runs.
 
+## Provenance and limitations
 
+Original successful full-run job IDs: 11862334 (Experiment 21) and 11867839 (Experiment 22). Their archived stdout and stderr are retained in [reference_logs/](reference_logs/). Experiment 21 source is marked restored; exact equivalence to the original execution has not been independently established. This package has not yet been rerun on a V100. The earlier development stages are summarized in the [main README](../README.md#research-development-and-experimental-flow), not distributed as separate runnable experiments.
