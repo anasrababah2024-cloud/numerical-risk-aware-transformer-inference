@@ -1,64 +1,65 @@
 # Numerical-Risk-Aware Mixed-Precision Transformer Inference
 
-**Offline Calibration and Operation-Aware Protection**
+Offline calibration and operation-aware protection for pretrained DistilGPT-2.
 
-Research code and supporting results for the manuscript *Numerical-Risk-Aware Mixed-Precision Transformer Inference: Offline Calibration and Operation-Aware Protection*.
+## Start here: reproduce the main results
 
-> **Repository status:** Browse the [descriptively named experiment folders](experiments/README.md). The historical archive is available in [Google Drive](https://drive.google.com/drive/folders/1YswzYN52pijHeGuPtfxXf5xtqSTcDJWC). GitHub includes navigation and selected source/result copies; the archive has not been rerun from this checkout.
+**[Reproduction package and setup instructions](reproduction/README.md)**
 
-## Research question
+The final implementation, evaluation code, original WikiText-2 inputs and reference CSVs are included locally. A compatible CUDA GPU environment is required; obtain the pretrained model using the supplied download script.
 
-Can FP16 numerical-range failures in transformer inference be addressed by protecting selected attention and multilayer-perceptron (MLP) operations in FP32, without incurring the full runtime cost of FP32 inference?
+From a clone of this repository, with a compatible environment activated:
 
-The study first characterizes overflow in attention QK products and output projections, as well as MLP output projections. It evaluates dynamic risk detection for an isolated MLP projection, then moves precision selection offline to avoid per-input detector and synchronization overhead.
+```bash
+cd reproduction
+python prepare_model.py
+python -u exp21_check.py --mode smoke --outdir smoke21
+python -u exp22_unseen_validation.py --mode smoke --outdir smoke22
+python -u exp21_check.py --mode full --outdir exp21_results
+python -u exp22_unseen_validation.py --mode full --outdir exp22_results
+```
 
-## Frozen operation-aware precision policy
+For KU HPC, after model preparation, submit from reproduction/:
 
-For the six transformer blocks of pretrained DistilGPT-2:
+```bash
+sbatch --account=YOUR_AUTHORIZED_ACCOUNT run_reproduction.slurm
+```
 
-| Operation | FP32 protection | Remaining execution |
-| --- | --- | --- |
-| Attention QK scores and softmax | Blocks 1–6 | Other eligible attention operations follow AMP |
-| Attention output projection `attn.c_proj` | Blocks 1 and 6 | Other blocks follow AMP |
-| MLP output projection `mlp.c_proj` | Blocks 2, 3, 5, and 6 | Other blocks follow AMP |
+See [environment](docs/environment.md) for the recorded versions and [reproduction instructions](reproduction/README.md) for setup caveats.
 
-The pretrained model weights remain stored in FP32. This policy changes selected arithmetic paths; it is **not weight quantization**. “AMP” refers to framework-managed autocast, not an assertion that every other operation executes in FP16.
+## Main files
 
-## Headline observations
+| File | Purpose |
+|---|---|
+| [exp21_check.py](reproduction/exp21_check.py) | Final precision policy, robustness, quality and timing |
+| [exp22_unseen_validation.py](reproduction/exp22_unseen_validation.py) | Frozen-policy holdout validation (imports Exp21) |
+| [run_reproduction.slurm](reproduction/run_reproduction.slurm) | Run smoke and full evaluations on KU HPC |
+| [Reference results](reproduction/reference_results/) | Original CSVs for comparison |
+| [Plotting helper](reproduction/figures/make_figures.py) | Generate two headline plots from CSVs |
 
-| Metric | Result |
-| --- | --- |
-| Holdout stress protocol | 432 controlled stress cases per policy |
-| AMP non-finite final-logit cases | 207 / 432 |
-| Frozen policy non-finite final-logit cases | 4 / 432 |
-| AMP failures rescued | 203 / 207 (98.1%) |
-| New failures introduced versus AMP | 0 in the tested cases |
-| Median full-sequence latency, 16×512 | 74.95 ms (policy); 60.01 ms (AMP); 141.31 ms (FP32) |
-| Speedup relative to FP32, 16×512 | 1.89× |
-| Remaining holdout failures | Four MLP-directed cases at Block 4, offset −145 |
+## Proposed policy
 
-The 432 cases represent **nine perturbations × two sublayer types × six blocks × four shared text batches**; they are not 432 independent natural-language observations. Naturally occurring FP16 failures were not observed in the ordinary-text evaluation. The holdout used new text windows and perturbation families within the same corpus, model, and hardware.
+FP32 QK scores, scaling, masking and softmax in all six blocks; FP32 attention output projection in blocks 1 and 6; FP32 MLP output projection in blocks 2, 3, 5 and 6. Other eligible operations follow AMP. Weights remain stored in FP32; this is not weight quantization.
 
-## Repository guide
+## Reference results
 
-- **[Final reproduction package](reproduction/README.md):** start here to rerun Experiments 21 and 22 with original inputs and reference results.
+| Metric | Archived result |
+|---|---|
+| Holdout stress cases per policy | 432 |
+| AMP failures | 207 |
+| Proposed policy failures | 4 |
+| AMP failures rescued | 203/207 (98.1%) |
+| Introduced failures | 0 |
+| Median latency (16 × 512), FP32 / AMP / proposed | 141.31 / 60.01 / 74.95 ms |
+| Speedup versus FP32 | 1.89× |
 
-- [Original HPC archive](https://drive.google.com/drive/folders/1YswzYN52pijHeGuPtfxXf5xtqSTcDJWC): original scripts, SLURM files, CSV outputs, and logs.
-- [Experiment index](docs/experiment_index.md): scientific stages and paper/result crosswalk.
-- [Reproduction guide](docs/reproduction_guide.md): KU HPC workflow and validation requirements.
-- [Environment](docs/environment.md): recorded software and GPU environment.
-- [Limitations and provenance](docs/known_limitations.md): methodological boundaries, original-code preservation, and data integrity.
-- [Experiments](experiments/README.md): descriptive folders and direct artifact links.
-- `paper/`: manuscript and supplementary material when added.
+These are controlled perturbation results, not natural-text failure rates. Timing varies by hardware and run.
+
+## Supporting material
+
+- [Historical experiment index](experiments/README.md): development sequence, with availability explicitly marked.
+- [Environment](docs/environment.md) and [limitations](docs/known_limitations.md).
 
 ## Reproducibility status
 
-The final pipeline uses the archived Experiment 21 and Experiment 22 scripts and results, accessible from the experiment index. The Experiment 21 source calls itself a **restored source**, so exact execution-equivalence to the historical job has not yet been established. To claim full reproducibility, run the archived scripts on the documented V100 environment and match their CSV outcomes to the paper. Some stored SLURM scripts retain the original KU account and environment configuration; adapt only as needed for your authorized cluster account.
-
-## Sharing
-
-This repository is currently private for academic review. The source, results, and manuscript may be released more broadly only after checking institutional and third-party redistribution requirements.
-
-## Citation
-
-A paper citation and release tag will be added once the manuscript metadata and repository contents are finalized.
+The final package contains the actual scripts and reference inputs/results, not private archive links. Experiment 21 is marked restored in its source; exact equivalence to the historical execution has not been independently verified. The assembled package has not been rerun on a V100. The exact original model revision and complete dependency lockfile remain unverified. Earlier experiments are not all included.
