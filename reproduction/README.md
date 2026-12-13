@@ -1,6 +1,6 @@
 # Final experiment reproduction package
 
-This directory is the entry point for reproducing the main results of the operation-aware mixed-precision Transformer inference study. All experimental Python scripts, original SLURM scripts, text inputs and reference CSVs below are actual repository files, not Google Drive links.
+This directory is the entry point for reproducing the main results of the operation-aware mixed-precision Transformer inference study. All experimental Python scripts, original SLURM scripts, text inputs and reference CSVs below are actual repository files.
 
 ## Experiments
 
